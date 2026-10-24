@@ -1,0 +1,12 @@
+{
+  "source": "Swissgrid AG",
+  "title": "Energieübersicht Schweiz 2024",
+  "url": "https://www.swissgrid.ch/dam/jcr%3A4d4ca899-395d-4d3d-9958-5ace16ecbfbf/EnergieUebersichtCH-2024.xlsx",
+  "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+  "sha256": "3944594e167e6a50762e7c30ad81b3209fc2e9b719a36a9321b477bbaccf8605",
+  "retrieved_at_utc": "2026-10-20T14:13:09.861881+00:00",
+  "bytes": 24366485,
+  "sheet": "Zeitreihen0h15",
+  "period": "2024",
+  "source_unit": "kWh je Viertelstunde"
+}
