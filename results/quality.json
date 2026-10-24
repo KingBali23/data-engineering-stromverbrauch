@@ -1,0 +1,25 @@
+{
+  "rows": 35136,
+  "expected_rows": 35136,
+  "days": 366,
+  "missing_numeric": 0,
+  "negative_energy": 0,
+  "duplicate_utc": 0,
+  "repeated_wallclock_labels": 4,
+  "rows_deleted": 0,
+  "values_imputed": 0,
+  "iqr_flags": 24,
+  "short_long_days": {
+    "2024-03-31": 92,
+    "2024-10-27": 100
+  },
+  "source_control_mwh": {
+    "end_use_mwh": 53369088.86451619,
+    "total_use_mwh": 61626683.076327465
+  },
+  "end_use_control_difference_mwh": -3.129243850708008e-07,
+  "total_use_control_difference_mwh": -7.450580596923828e-08,
+  "first_interval": "2024-01-01T00:00:00+01:00",
+  "last_interval_end": "2025-01-01T00:00:00+01:00",
+  "timezone_interpretation": "Europe/Zurich, Quellzeitstempel als Intervallende; gegen vollständige Jahresachse geprüft"
+}

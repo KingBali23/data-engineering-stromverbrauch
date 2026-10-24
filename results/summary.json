@@ -1,0 +1,20 @@
+{
+  "year": 2024,
+  "rows": 35136,
+  "days": 366,
+  "full_weeks": 52,
+  "end_use_twh": 53.369088864515874,
+  "total_use_twh": 61.626683076327396,
+  "mean_end_use_mw": 6075.71594541392,
+  "peak_mw": 9465.654129,
+  "peak_interval_start": "2024-01-12T09:45:00+01:00",
+  "h1_relative_percent": 16.996509345896175,
+  "h2_relative_percent": 25.638506296212356,
+  "winter_summer_difference_percent": 34.3707799467903,
+  "excluded_holiday_weeks": [
+    "2024-W01",
+    "2024-W31",
+    "2024-W52"
+  ],
+  "source_sha256": "3944594e167e6a50762e7c30ad81b3209fc2e9b719a36a9321b477bbaccf8605"
+}
