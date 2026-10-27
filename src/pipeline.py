@@ -155,6 +155,7 @@ def persist(df, quality, manifest):
         assert con.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
         assert con.execute('PRAGMA foreign_key_check').fetchall() == []
         assert con.execute('SELECT COUNT(*) FROM measurement').fetchone()[0] == len(df)
+    con.close()
     temporary.replace(db)
     df.to_csv(dest/'measurements.csv',index=False,float_format='%.9f')
     (ROOT/'results').mkdir(exist_ok=True)
