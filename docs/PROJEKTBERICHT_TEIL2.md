@@ -82,7 +82,9 @@ Sensitivität des Vergleichsfensters (`auswertung.json`, `robustheit.window_sens
 | Keine Erwartungs- oder Vergleichswerte | Erwartungswert, Abweichung und Rangliste der Zeitfenster |
 | Hinweis, dass Werte bis sechs Monate korrigiert werden können | Prüfsumme der Quelldatei und Quellzeile je Viertelstunde, Vertragsprüfung beim Start |
 
-Grundlage der linken Spalte sind die Jahresdatei 2024 (Blätter `Uebersicht` und `Zeitreihen0h15`) und die Swissgrid-Seite «Energieübersicht Schweiz», abgerufen am 5. Dezember 2026. Auf der Seite haben wir keine Tages- oder Stundenauswertungen der Energieübersicht gefunden. **Von der Gruppe gegenzuprüfen**, bevor die Aussage im Kolloquium fällt.
+Grundlage der linken Spalte sind die Jahresdatei 2024 (Blätter `Uebersicht` und `Zeitreihen0h15`) und die Swissgrid-Seite «Energieübersicht Schweiz», abgerufen am 5. und erneut am 8. Dezember 2026. Die Seite bietet nur Dateien zum Herunterladen (eine Excel-Datei je Jahr, 2009 bis 2026, dazu Regelzonenbilanz), keine Diagramme und keine Tages- oder Stundenauswertungen. Die Prüfung vom 8.12. erfolgte durch Claude über einen Webabruf, nicht durch ein Mitglied der Gruppe.
+
+**Abgrenzung zum Energiedashboard des Bundes.** Das Energiedashboard des Bundesamts für Energie (dashboard-energie.admin.ch) zeigt den Landesverbrauch der letzten Wochen mit täglicher Aktualisierung gegen Durchschnitt, Minimum und Maximum der letzten fünf Jahre, dazu eine modellbasierte Schätzung und eine Prognose für fünf Tage. Es vergleicht also mit früheren Jahren. Eine Unterscheidung nach Tagesart, markierte Zeitfenster oder Viertelstundenwerte nennt die Seite nicht. Unser Dashboard vergleicht dagegen innerhalb desselben Jahres mit Tagen gleicher Tagesart, behandelt Feiertage, ordnet Zeitfenster nach der Energiedifferenz und zeigt den einzelnen Tag in Viertelstunden. Beide Sichten ergänzen sich: Der Vergleich mit früheren Jahren zeigt das Niveau, unsere Kennzahl zeigt kurzfristige Abweichungen vom Üblichen.
 
 ## 4. F2: Feiertage
 

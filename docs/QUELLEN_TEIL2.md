@@ -5,6 +5,7 @@ Zitierweise nach dem Zitierleitfaden der SML (APA). Seitenangaben der Kursfolien
 ## Daten
 
 - Swissgrid AG. (2025). *Energieübersicht Schweiz 2024* [XLSX]. https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html. Tatsächlicher Stand: `data/raw/source_manifest.json` (SHA-256, Abruf 20.10.2026).
+- Bundesamt für Energie BFE. (o. J.). *Energiedashboard Schweiz: Strom*. https://dashboard-energie.admin.ch/strom (abgerufen am 8. Dezember 2026, gespeicherte Fassung vom 28. November 2026). Verwendet für die Abgrenzung in Bericht 3.3.
 - Swissgrid AG. (o. J.). *Energieübersicht Schweiz: Aggregierte Energiedaten aus dem Regelblock Schweiz*. https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html. Verwendet für: verfügbare Jahre 2009 bis 2026, monatliche Veröffentlichung, Korrekturen bis sechs Monate, Abgrenzung des Regelblocks.
 - Bundesamt für Statistik. (2024, 22. August). *Bestand und Entwicklung der Bevölkerung der Schweiz im Jahr 2023: definitive Ergebnisse* [Medienmitteilung], Tabelle T2. https://dam-api.bfs.admin.ch/hub/api/dam/assets/32174452/master
 - vacanza. (2026). *holidays* (Version 0.110) [Python-Paket]. https://github.com/vacanza/holidays. Feiertage der Schweiz je Kanton, Kategorie `public`.

@@ -20,7 +20,7 @@ Die Dozierenden empfehlen, frei zu sprechen (Moodle-Ankündigung vom 24.11.). Hi
 | 9 | Anforderungen und Abfragen | Kashif | 1:00 | Sechs Abfragen sind der Massstab |
 | 10 | Ergebnis Speichertest | Kashif | 1:15 | Bis 10 Jahre reicht SQLite mit Serving-Tabellen, bei 18 verfehlt das Stundenprofil das Ziel |
 | 11 | Dashboard und Demo | Kashif | 1:45 | Läuft lokal, der Container ist vorbereitet (nach Aufgabe A3 anpassen) |
-| 12 | Grenzen und Fragen | Kashif | 1:00 | Drei Fragen ans Plenum |
+| 12 | Grenzen und nächste Schritte | Kashif | 1:00 | Grenzen selbst nennen, dann drei Schritte bis 13. Januar |
 | 13 bis 16 | Anhang | bei Rückfragen | | |
 
 Summe: 15:00. Das Review Schwerpunkt C rät zu 13:30 bis 14:00 Minuten mit Puffer für die Übergaben und zu einer Demo mit drei Klicks in 60 bis 75 Sekunden. Entscheid der Gruppe: `reviews/ZUSAMMENFUEHRUNG.md`, Befund 15.
@@ -76,6 +76,9 @@ Der Test ist exakt und gilt auch für acht Paare. Kleiner als 1/256 kann p nicht
 **Sind die acht Paare unabhängig, und hält das Ergebnis ohne die Tage am Jahresrand?**
 Nicht ganz unabhängig: Karfreitag und Ostermontag sowie Weihnachten und Stephanstag liegen nebeneinander. Am Jahresrand haben Neujahr, Weihnachten und Stephanstag nur zwei Vergleichstage auf einer Seite. Ohne diese drei bleiben fünf Feiertage, alle tiefer: −16,9 Prozent, p = 1/32 = 0,031. Zählen Ostern und Weihnachten je als ein Wert, sind es sechs Werte mit p = 1/64. Beides zusammen ergibt vier Werte, dann kann p nicht unter 1/16 = 0,0625 fallen. Richtung und Grösse bleiben, die Absicherung braucht mehr Jahre.
 
+**Das Energiedashboard des Bundes zeigt den Stromverbrauch doch schon. Was ist bei euch neu?**
+Das Dashboard des BFE vergleicht den Tagesverbrauch mit dem Durchschnitt und der Spanne der letzten fünf Jahre. Es zeigt also das Niveau gegenüber früheren Jahren. Wir vergleichen innerhalb desselben Jahres mit Tagen gleicher Tagesart, behandeln Feiertage, ordnen Zeitfenster nach der Energiedifferenz und zeigen den Tag in Viertelstunden. Die Swissgrid-Seite selbst bietet nur Dateien zum Herunterladen.
+
 **Warum die Bevölkerung als Gewicht?**
 Swissgrid liefert regionale Verbrauchsreihen, aber nur für 11 Kantone einzeln, die übrigen 15 in 7 Gruppen. Die Bevölkerung gibt es für alle 26 Kantone einheitlich. Kantone mit viel Industrie zählen damit zu wenig. Eine Gegenrechnung mit den regionalen Reihen ist offen.
 
@@ -103,8 +106,10 @@ Ein Docker-Image mit Python, Flask, gunicorn, der geprüften Datenbank und dem C
 **Was ist euer eigener Beitrag bei so viel KI-Unterstützung?**
 Ehrlich antworten und `KI_NUTZUNG.md` zeigen: was jede Person selbst ausgeführt, geprüft, geändert und entschieden hat. Diese Antwort könnt nur ihr geben.
 
-## Unsere drei Fragen ans Plenum (Folie 12)
+## Keine Fragen ans Plenum (Entscheid der Gruppe vom 8.12.)
 
-1. Genügt ein Container auf dem eigenen Rechner als Deployment-Umgebung, oder erwartet ihr eine von aussen erreichbare Bereitstellung?
+Folie 12 nennt Grenzen und nächste Schritte. Falls die Dozierenden in der Diskussion fragen, wozu wir Feedback möchten, sind das unsere drei Punkte:
+
+1. Genügt ein Container auf dem eigenen Rechner als Deployment-Umgebung, oder wird eine von aussen erreichbare Bereitstellung erwartet?
 2. Reicht der Volumentest mit synthetischen Jahren, oder sollen wir weitere echte Jahre von Swissgrid laden?
 3. Genügt der Test mit acht Feiertagen eines Jahres als Hypothesenprüfung?

@@ -22,7 +22,7 @@ Die Zuteilung ist ein Vorschlag. Sie folgt der Aufteilung von Teil 1: Erik Konze
 | A4 | Speichertest auf dem eigenen Rechner laufen lassen: `python run_teil2.py --speichertest` | Kashif | Eigene Zahlen ersetzen die Referenzwerte in Bericht 5.3, Folie 10 und Folie 14. Rechner und Datum stehen dabei | offen |
 | A5 | Feiertagstabelle stichprobenweise gegen die Feiertagsliste des SECO prüfen (zweite Quelle: Liste des Bundesamts für Justiz) (mindestens die acht Feiertage über 50 % und den 1. Mai) | Hebert | Abweichungen in `data/reference/README.md` notiert, bei Änderungen Auswertung neu gerechnet | offen |
 | A6 | Hypothesentest von Hand nachvollziehen: `teil2/results/feiertage_paare.csv` öffnen, zwei Differenzen nachrechnen, den Test in zwei Sätzen erklären können | Hebert | Notiz in den Stichworten zu Folie 7 | offen |
-| A7 | Aussage «Swissgrid bietet keine Tages- oder Stundenauswertungen» auf der Swissgrid-Seite gegenprüfen | Erik | Bestätigt oder Folie 4 und Bericht 3.3 korrigiert | offen |
+| A7 | Aussage «Swissgrid bietet keine Tages- oder Stundenauswertungen» auf der Swissgrid-Seite gegenprüfen | Erik | Bestätigt oder Folie 4 und Bericht 3.3 korrigiert | erledigt am 8.12. durch Claude über einen Webabruf: Die Seite bietet nur Dateien. Folie 4 und Bericht 3.3 angepasst, Abgrenzung zum Energiedashboard des BFE ergänzt |
 | A8 | Anwendungsfall und Kennzahl in eigenen Worten formulieren, Folien 2 bis 5 anpassen | Erik | Folien klingen nach euch, nicht nach KI | offen |
 | A9 | Befunde aus den drei Reviews zusammenführen (Tabelle in `reviews/ZUSAMMENFUEHRUNG.md`), Kritisches sofort beheben | alle, Leitung Erik | Jeder Befund hat einen Entscheid: behoben, bis 13.1., verworfen mit Grund | erledigt am 8.12.: alle 24 Befunde entschieden |
 | A10 | `KI_NUTZUNG.md`: Tabelle am Ende wahrheitsgemäss ausfüllen | alle drei | Je Person steht, was sie selbst ausgeführt, geprüft und geändert hat | offen |
@@ -41,7 +41,7 @@ Die drei Reviews sind in `reviews/ZUSAMMENFUEHRUNG.md` zusammengeführt. Die Gru
 | 9 | Eigene Beiträge in `KI_NUTZUNG.md` nachführen | alle drei | belegter Stand am 8.12. eingetragen, Folie 16 angepasst. Offen bis zum Kolloquium: eigene Läufe von Kashif und Hebert, Prüfpunkte im Browser von Hand |
 | 12 | Stundentabelle um Tagesart und Index ergänzen, damit A3 bei 18 Jahren unter 100 ms bleibt, danach Speichertest neu (C3) | Kashif | nach dem Kolloquium, bis 13.1. |
 | 13 | Antwortzeit über HTTP mit gleichzeitigen Zugriffen messen | Kashif | bis 13.1., für das Kolloquium nicht nötig |
-| 14 | Swissgrid-Seite selbst prüfen (A7), danach Vorbehalt auf Folie 4 streichen | Erik | ergänzte Fusszeile übernommen, A7 selbst noch offen |
+| 14 | Swissgrid-Seite prüfen (A7) | Erik | erledigt am 8.12. durch Claude, Vorbehalt auf Folie 4 ersetzt |
 | 15 | Vortrag: Dauer, Demo und Dichte der Folien | alle drei | **entschieden am 8.12.:** Folien bleiben unverändert. Dauer und Demo bei den Proben prüfen (B2), Stichworte nur als Anregung |
 | 17 | Anwendungsfall: fachliche Handlung statt Klick im Dashboard formulieren | Erik | nach dem Kolloquium, bis 13.1. |
 | 18 | F1 schärfen, zum Beispiel als Vergleich mit dem Ausreisser-Flag aus Teil 1 | Erik | nach dem Kolloquium, bis 13.1. |
