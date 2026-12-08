@@ -1,0 +1,101 @@
+[
+  {
+    "year": 2015,
+    "filename": "EnergieUebersichtCH-2015.xls",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2015",
+    "url": "https://www.swissgrid.ch/dam/jcr:7a201a6b-02cb-456e-ac9b-7dcdd033f592/EnergieUebersichtCH-2015.xls",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "377b14dd20a4725623d0dee4f15d67717897253a7d90bbece35587e918c03cea",
+    "retrieved_at_utc": "2026-12-08T16:21:35.949897+00:00",
+    "bytes": 42805760
+  },
+  {
+    "year": 2016,
+    "filename": "EnergieUebersichtCH-2016.xls",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2016",
+    "url": "https://www.swissgrid.ch/dam/jcr:7d2a26a1-26a4-41de-8920-be0d8b8b7c4f/EnergieUebersichtCH-2016.xls",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "5a5ad9e6e1f1c777facaed4798190e868ceba747cdbe0e49f84d91bb1e4870fe",
+    "retrieved_at_utc": "2026-12-08T16:22:11.198310+00:00",
+    "bytes": 42921984
+  },
+  {
+    "year": 2017,
+    "filename": "EnergieUebersichtCH-2017.xls",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2017",
+    "url": "https://www.swissgrid.ch/dam/jcr:9bcd738b-9444-4476-b295-8e29faaac462/EnergieUebersichtCH-2017.xls",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "e9fe1f8fc44e67bd965a386ad5342a87ee8f1137d65029d50196360b56337428",
+    "retrieved_at_utc": "2026-12-08T16:24:37.946584+00:00",
+    "bytes": 42805760
+  },
+  {
+    "year": 2018,
+    "filename": "EnergieUebersichtCH-2018.xls",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2018",
+    "url": "https://www.swissgrid.ch/dam/jcr:1f3dadea-e71d-44f8-b845-abc335199c29/EnergieUebersichtCH-2018.xls",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "5c951b7a603f593296f91cefe5f49ef117de4aa95a76eb82fad1ce79a6826031",
+    "retrieved_at_utc": "2026-12-08T16:25:19.686092+00:00",
+    "bytes": 42805760
+  },
+  {
+    "year": 2019,
+    "filename": "EnergieUebersichtCH-2019.xls",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2019",
+    "url": "https://www.swissgrid.ch/dam/jcr:d8e15a7e-6575-46c3-b46d-f2ddd4a6b890/EnergieUebersichtCH-2019.xls",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "11ef2e7cb8f4635e54ef5b6edb10d09e8ab1ba92c2846fef186e100280298ade",
+    "retrieved_at_utc": "2026-12-08T16:23:28.089780+00:00",
+    "bytes": 42805760
+  },
+  {
+    "year": 2020,
+    "filename": "EnergieUebersichtCH-2020.xlsx",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2020",
+    "url": "https://www.swissgrid.ch/dam/jcr:a6deeecb-74e8-4d67-a8ad-8c53c9dfbdd3/EnergieUebersichtCH-2020.xlsx",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "9ccbe5bff13b44a7436555b70c1a21b0a9e3f879b9ea423ec5fb16c7dd5ed7bc",
+    "retrieved_at_utc": "2026-12-08T16:24:31.740320+00:00",
+    "bytes": 18486157
+  },
+  {
+    "year": 2021,
+    "filename": "EnergieUebersichtCH-2021.xlsx",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2021",
+    "url": "https://www.swissgrid.ch/dam/jcr:26fa6b22-5e81-44eb-abbd-4280c59c3697/EnergieUebersichtCH-2021.xlsx",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "ef940de1ecd58ddd51252f40ac07c80bb7abfee468ea353fefb94931e60ec9b6",
+    "retrieved_at_utc": "2026-12-08T16:23:15.301692+00:00",
+    "bytes": 24549982
+  },
+  {
+    "year": 2022,
+    "filename": "EnergieUebersichtCH-2022.xlsx",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2022",
+    "url": "https://www.swissgrid.ch/dam/jcr:e3af783a-6c00-40d9-bb3e-a630fb492dfb/EnergieUebersichtCH-2022.xlsx",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "0922fbf418cbaae533d37cfb25f09b7afe637ebdbdb83328bb886c2857368267",
+    "retrieved_at_utc": "2026-12-08T16:24:16.203982+00:00",
+    "bytes": 24749247
+  },
+  {
+    "year": 2023,
+    "filename": "EnergieUebersichtCH-2023.xlsx",
+    "source": "Swissgrid AG",
+    "title": "Energieübersicht Schweiz 2023",
+    "url": "https://www.swissgrid.ch/dam/jcr:32576046-3686-4a62-bc32-9b55a89a2142/EnergieUebersichtCH-2023.xlsx",
+    "documentation": "https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch.html",
+    "sha256": "b86e0fab5834726a28545bd91dfeba279d751ad34ce2bf33cae0edb52117f0e7",
+    "retrieved_at_utc": "2026-12-08T16:22:55.533144+00:00",
+    "bytes": 24237088
+  }
+]
