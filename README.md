@@ -107,23 +107,17 @@ Danach ebenfalls http://localhost:5000. Der Build erzeugt die Serving-Tabellen i
 | Speichertest | umgesetzt mit synthetischen Zusatzjahren, auf einer Maschine |
 | Dashboard mit fünf Ansichten | umgesetzt. Am 8.12. Fehler behoben: Diagramme blieben nach einer geänderten Auswahl leer. Danach alle Ansichten mit mehrfachem Neuzeichnen im Browser geprüft (Linux, Chrome). Tests, Neulauf und Start am 8.12. auch unter Windows 11 mit Python 3.14.5 ausgeführt |
 | Docker-Container | am 8.12. auf GitHub mit dem offiziellen Image gebaut, gestartet und geprüft; auf einem Rechner der Gruppe noch offen |
-| Start unter Windows und macOS | nicht geprüft |
+| Start unter Windows und macOS | Windows 11 am 8.12. geprüft (Tests, Neulauf, Start), macOS nicht geprüft |
 | Weitere echte Jahre von Swissgrid | geplant, Entscheidung nach dem Kolloquium |
 | Mehrjahresansicht im Dashboard | geplant (Abfrage A6 ist vorhanden) |
-| Prüfung und eigene Beiträge der Gruppenmitglieder | offen, siehe `AUFGABEN.md` und `KI_NUTZUNG.md` |
+| Prüfung und eigene Beiträge der Gruppenmitglieder | Stand in `KI_NUTZUNG.md` eingetragen; eigene Läufe von Kashif und Hebert offen, siehe `AUFGABEN.md` |
 
 ## Abgabe des Zwischenstands
 
-1. Neuen Branch vom Arbeitsstand anlegen, zum Beispiel `abgabe-teil2-zwischenstand`. Der Branch `abgabe-teil1` bleibt unverändert.
-2. Inhalt dieses Ordners committen und pushen. Die grösste Datei ist die Swissgrid-Rohdatei mit 24 MB und liegt unter der GitHub-Grenze von 100 MiB.
-3. Prüfen, dass **MariaPelli** und **vp-82** Zugriff auf das Repository haben.
-4. Den direkten Link zum Branch auf Moodle hinterlegen. Für Teil 2 war am 5. Dezember noch kein eigenes Abgabefeld sichtbar: bei der Abgabe nachsehen oder nachfragen. Die genauen Schritte stehen in `PRUEFANLEITUNG.md`, Teil 0.
+Der Zwischenstand liegt seit dem 8.12.2026 im Branch `abgabe-teil2-zwischenstand`. Der Branch `abgabe-teil1` ist unverändert.
 
-```bash
-git switch -c abgabe-teil2-zwischenstand
-git add .
-git commit -m "Projektarbeit Teil 2: Zwischenstand"
-git push -u origin abgabe-teil2-zwischenstand
-```
+- Link zum Branch: https://github.com/KingBali23/data-engineering-stromverbrauch/tree/abgabe-teil2-zwischenstand
+- Folien: `presentation/Stromverbrauch_Teil2_Zwischenstand.pptx` und `.pdf`
+- Von der Gruppe zu erledigen: Link auf Moodle hinterlegen und prüfen, dass **MariaPelli** und **vp-82** Zugriff auf das Repository haben.
 
 Datenquelle und Rechte: Die Rohdaten stammen von der Swissgrid AG, die Rechte bleiben bei der Quelle. Quellen: `docs/QUELLEN.md` und `docs/QUELLEN_TEIL2.md`.
