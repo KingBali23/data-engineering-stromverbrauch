@@ -38,7 +38,7 @@ Die drei Reviews sind in `reviews/ZUSAMMENFUEHRUNG.md` zusammengeführt. Die Gru
 |---|---|---|---|
 | 5 | Feiertagstabelle korrigieren (1. Mai im Aargau, Karfreitag in Graubünden) | Hebert | **entschieden am 8.12.:** bis 13.1., zusammen mit A5 |
 | 4 | Feiertagsanteil zum Vergleich mit den regionalen Verbrauchsreihen von Swissgrid gewichten | Hebert | bis 13.1., für das Kolloquium nicht nötig |
-| 9 | Eigene Beiträge in `KI_NUTZUNG.md` und auf Folie 16 eintragen | alle drei | nach der Prüfung gemäss `PRUEFANLEITUNG.md` |
+| 9 | Eigene Beiträge in `KI_NUTZUNG.md` nachführen | alle drei | belegter Stand am 8.12. eingetragen, Folie 16 angepasst. Offen bis zum Kolloquium: eigene Läufe von Kashif und Hebert, Prüfpunkte im Browser von Hand |
 | 12 | Stundentabelle um Tagesart und Index ergänzen, damit A3 bei 18 Jahren unter 100 ms bleibt, danach Speichertest neu (C3) | Kashif | nach dem Kolloquium, bis 13.1. |
 | 13 | Antwortzeit über HTTP mit gleichzeitigen Zugriffen messen | Kashif | bis 13.1., für das Kolloquium nicht nötig |
 | 14 | Swissgrid-Seite selbst prüfen (A7), danach Vorbehalt auf Folie 4 streichen | Erik | ergänzte Fusszeile übernommen, A7 selbst noch offen |
