@@ -132,6 +132,8 @@ Zusatz für Hebert: den Test in zwei Sätzen erklären können. Acht Differenzen
 
 ## 3. Docker (Kashif)
 
+Stand 8.12.: Der Build ist auf GitHub mit dem offiziellen Image bereits durchgelaufen (Branch `ci-docker-test`, Datei `.github/workflows/docker-pruefen.yml`). Offen ist nur noch der Lauf auf einem eigenen Rechner.
+
 Voraussetzung: Docker Desktop ist installiert und gestartet.
 
 ```bash

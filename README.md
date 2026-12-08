@@ -60,7 +60,7 @@ Unter macOS belegt oft der AirPlay-Empfänger den Port 5000. Dann mit `PORT=5001
 docker compose up --build
 ```
 
-Danach ebenfalls http://localhost:5000. Der Build erzeugt die Serving-Tabellen im Image neu und führt die Tests aus. Im Review Schwerpunkt B lief der Build mit allen Tests durch, allerdings auf einem Ersatz-Basisimage statt `python:3.12-slim`. **Auf einem Rechner der Gruppe mit Docker Desktop wurde er noch nicht ausgeführt** (siehe `AUFGABEN.md`, A3).
+Danach ebenfalls http://localhost:5000. Der Build erzeugt die Serving-Tabellen im Image neu und führt die Tests aus. Am 8.12. auf einem Rechner von GitHub (GitHub Actions, Ubuntu) mit dem offiziellen Image `python:3.12-slim` gebaut und gestartet: 27 Tests im Build bestanden, Healthcheck `healthy`, `/health` meldet ok, Stoppen in 0,5 s. Der Lauf ist unter https://github.com/KingBali23/data-engineering-stromverbrauch/actions/runs/48048705680 einsehbar, die Prüfdatei liegt im Branch `ci-docker-test`. **Auf einem Rechner der Gruppe mit Docker wurde der Build noch nicht ausgeführt** (siehe `AUFGABEN.md`, A3).
 
 ## Was liegt wo
 
@@ -95,8 +95,8 @@ Danach ebenfalls http://localhost:5000. Der Build erzeugt die Serving-Tabellen i
 | Kennzahl und Zeitfenster | umgesetzt, getestet |
 | Hypothesentest Feiertage | umgesetzt für 2024, mit drei Gegenrechnungen zur Robustheit |
 | Speichertest | umgesetzt mit synthetischen Zusatzjahren, auf einer Maschine |
-| Dashboard mit fünf Ansichten | umgesetzt. Am 8.12. Fehler behoben: Diagramme blieben nach einer geänderten Auswahl leer. Danach alle Ansichten mit mehrfachem Neuzeichnen im Browser geprüft (Linux, Chrome) |
-| Docker-Container | im Review auf einem Ersatz-Basisimage gebaut und gestartet, auf einem Rechner der Gruppe noch offen |
+| Dashboard mit fünf Ansichten | umgesetzt. Am 8.12. Fehler behoben: Diagramme blieben nach einer geänderten Auswahl leer. Danach alle Ansichten mit mehrfachem Neuzeichnen im Browser geprüft (Linux, Chrome). Tests, Neulauf und Start am 8.12. auch unter Windows 11 mit Python 3.14.5 ausgeführt |
+| Docker-Container | am 8.12. auf GitHub mit dem offiziellen Image gebaut, gestartet und geprüft; auf einem Rechner der Gruppe noch offen |
 | Start unter Windows und macOS | nicht geprüft |
 | Weitere echte Jahre von Swissgrid | geplant, Entscheidung nach dem Kolloquium |
 | Mehrjahresansicht im Dashboard | geplant (Abfrage A6 ist vorhanden) |

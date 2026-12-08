@@ -106,3 +106,9 @@ Daraufhin korrigiert: die genannten Textstellen in Bericht, README, Aufgabenlist
 
 Bewusst nicht geändert: grosszügig angenommene Datumsformate in der Schnittstelle (`20240101`), Abfragen laufen auch bei gemeldetem Status «veraltet» weiter, schmale Fenster brauchen in der Tabelle der Zeitfenster seitliches Scrollen. Weiterhin ungeprüft: echter Docker-Build, Windows und macOS, Speichertest auf einem Rechner der Gruppe.
 
+## 9. Nachträge vom 8. Dezember 2026, Nachmittag
+
+- **Docker-Build auf GitHub (zu Befund 3):** Der Build lief auf einem Rechner von GitHub mit dem offiziellen Image `python:3.12-slim` (Python 3.12.16) durch. Ergebnis: 27 Tests im Build bestanden, Healthcheck `healthy`, `/health` meldet ok, die Abfrage der Zeitfenster liefert 11, der Container läuft als Benutzer `dashboard` ohne Schreibrecht auf `/app` und stoppt in 0,5 s. Damit sind auch die zwei Korrekturen am `Dockerfile` am offiziellen Image bestätigt. Lauf: https://github.com/KingBali23/data-engineering-stromverbrauch/actions/runs/48048705680. Die Prüfdatei liegt im eigenen Branch `ci-docker-test`, der Abgabe-Branch enthält sie nicht. Offen bleibt der Build auf einem Rechner der Gruppe.
+- **Lauf unter Windows:** Auf Eriks Laptop (Windows 11 Pro, Python 3.14.5) führte eine lokale Claude-Code-Sitzung Teil 1 der Prüfanleitung aus: 27 Tests bestanden, `run_teil2.py` meldet 11 Zeitfenster, n = 8, −18,1 %, p = 0,0039, `/health` meldet ok. Unter Python 3.14 unterscheidet sich `auswertung.json` nach dem Neulauf von der abgelegten Datei (erzeugt mit Python 3.13); die gemeldeten Kennzahlen sind gleich. Die Prüfpunkte im Browser sind von Hand noch offen.
+- Angepasst: README, Bericht (Kurzfassung, Abschnitte 7 und 8), Anforderungsabgleich, Stichworte, Aufgabenliste, Prüfanleitung und die Fusszeile von Folie 11. Der Titel von Folie 11 ist unverändert.
+

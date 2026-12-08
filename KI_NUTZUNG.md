@@ -80,12 +80,18 @@ Auf Wunsch der Gruppe prüften am 8.12. zusätzlich drei unabhängige Claude-Age
 
 In dieser Sitzung ausgeführt: 35 Tests, `run_teil2.py` (alte Ergebnisse unverändert, neuer Abschnitt `robustheit`), alle fünf Ansichten des Dashboards mit mehrfachem Neuzeichnen in Chrome ohne Bedienoberfläche, Nachmessung des Stundenprofils über 18 synthetische Jahre. Nicht ausgeführt: Docker-Build, Start unter Windows oder macOS, erneuter Lauf des ganzen Speichertests.
 
+## Nachträge vom 8. Dezember 2026, Nachmittag
+
+- **Docker-Build auf GitHub:** Claude legte im Repository den Branch `ci-docker-test` mit einer Prüfdatei für GitHub Actions an und wertete den Lauf aus (https://github.com/KingBali23/data-engineering-stromverbrauch/actions/runs/48048705680). Der Build mit dem offiziellen Image und alle Prüfschritte waren erfolgreich. In der Arbeitsumgebung von Claude selbst war das Basis-Image nicht abrufbar.
+- **Lauf unter Windows:** Auf dem Laptop von Erik Rutzer führte eine lokale Claude-Code-Sitzung Teil 1 der Prüfanleitung aus und berichtete das Ergebnis (siehe Tabelle unten). Sie hat keine Projektdatei geändert und nichts committet.
+- **Push:** Den Abgabe-Branch `abgabe-teil2-zwischenstand` hat Claude auf Wunsch der Gruppe selbst angelegt und gepusht.
+
 ## Verantwortung der Gruppe
 
 Über die Review-Runde hinaus wird in diesem Dokument keine fachliche Prüfung durch Erik Rutzer, Kashif Ahmed oder Hebert Ordonez Rangel behauptet. Was jede Person an ihrem Review selbst nachvollzogen hat, trägt sie unten ein. Die geplanten Prüfungen stehen in `AUFGABEN.md`. Vor der Schlussabgabe ergänzt jedes Mitglied hier wahrheitsgemäss, was es selbst ausgeführt, geprüft, geändert und entschieden hat. Dazu gehören auch Reviews mit weiteren KI-Modellen nach `REVIEW_README.md`: Modell, Datum, übernommene und verworfene Befunde.
 
 | Mitglied | Selbst ausgeführt und geprüft | Eigene Änderungen und Entscheidungen | Weitere KI-Nutzung |
 |---|---|---|---|
-| Erik Rutzer | | | |
+| Erik Rutzer | Am 8.12.2026 auf dem eigenen Laptop (Windows 11 Pro, Build 26300, Python 3.14.5) Teil 1 der Prüfanleitung ausführen lassen: 27 Tests bestanden, `run_teil2.py` meldet 11 Zeitfenster, n = 8, −18,1 %, p = 0,0039, `/health` meldet ok. Ausgeführt hat die Befehle eine lokale Claude-Code-Sitzung in VS Code. Prüfpunkte im Browser: noch einzutragen | noch einzutragen | Review Schwerpunkt C mit Gemini am 8.12.; lokale Claude-Code-Sitzung für den Lauf unter Windows |
 | Kashif Ahmed | | | |
 | Hebert Ordonez Rangel | | | |

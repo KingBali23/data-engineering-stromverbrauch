@@ -98,7 +98,7 @@ Nur die Messwerte der Zusatzjahre: Es sind die Werte von 2024. Zeitachse, Kalend
 Eine neue Datei hat eine andere Prüfsumme. Die Pipeline aus Teil 1 bricht dann bewusst ab, bis wir die neue Version annehmen. Danach dauert der Neuaufbau der Serving-Tabellen für ein Jahr weniger als eine Sekunde (0,06 s; bei 18 Jahren 1,3 s). Für 2024 ist die Korrekturfrist von sechs Monaten abgelaufen.
 
 **Was genau ist eure Deployment-Umgebung?**
-Ein Docker-Image mit Python, Flask, gunicorn, der geprüften Datenbank und dem Code. Beim Bau entstehen die Serving-Tabellen neu und die 27 Tests von Teil 2 laufen. Stand: im Review auf einem Ersatz-Basisimage gebaut und gestartet, auf unseren Rechnern (nach Aufgabe A3 ergänzen).
+Ein Docker-Image mit Python, Flask, gunicorn, der geprüften Datenbank und dem Code. Beim Bau entstehen die Serving-Tabellen neu und die 27 Tests von Teil 2 laufen. Stand: am 8.12. auf GitHub mit dem offiziellen Image gebaut und gestartet (27 Tests im Build, Healthcheck in Ordnung), auf unseren eigenen Rechnern noch nicht (Aufgabe A3).
 
 **Was ist euer eigener Beitrag bei so viel KI-Unterstützung?**
 Ehrlich antworten und `KI_NUTZUNG.md` zeigen: was jede Person selbst ausgeführt, geprüft, geändert und entschieden hat. Diese Antwort könnt nur ihr geben.

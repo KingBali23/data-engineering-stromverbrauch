@@ -14,7 +14,7 @@ Teil 2 richtet die Arbeit an den drei Fragen aus dem schriftlichen Feedback vom 
 2. **Feiertage.** An den acht Feiertagen, die auf Montag bis Freitag fallen und für mindestens die Hälfte der Bevölkerung gelten, liegt die Tagesleistung im Mittel 18,1 Prozent (1'207 MW) unter derjenigen vergleichbarer Werktage. Der exakte Permutationstest ergibt p = 0,0039. Wir führen den Feiertagsanteil deshalb als Attribut des Kalendertags und Feiertage als eigene Tagesart.
 3. **Speicher.** Bis 10 Jahre erfüllen mit Serving-Tabellen alle sechs typischen Abfragen das Ziel von 100 ms. Bei 18 Jahren erfüllen es fünf von sechs: Das Stundenprofil über den gesamten Bestand verfehlt es (p95 im Referenzlauf 126 ms, in anderen Läufen 91 bis 181 ms). Nach unserer eigenen Regel reicht das heutige Schema damit bis 10 Jahre. Eine im Review gemessene Abhilfe ist noch nicht umgesetzt. Ohne Serving-Tabellen überschreiten im gemessenen Schema alle fünf vergleichbaren Abfragen das Ziel. Der erste harte Engpass ist die Dateigrösse: Die Viertelstunden-Datenbank überschreitet ab neun Jahren die 100-MiB-Grenze von GitHub.
 
-Bereitgestellt wird ein Dashboard mit Flask und SQLite, das lokal oder in einem Docker-Container startet. Der Container-Build ist geschrieben, aber noch nicht auf einem Rechner der Gruppe ausgeführt.
+Bereitgestellt wird ein Dashboard mit Flask und SQLite, das lokal oder in einem Docker-Container startet. Der Container wurde am 8.12. auf GitHub mit dem offiziellen Image gebaut und gestartet, auf einem Rechner der Gruppe mit Docker noch nicht.
 
 ## 1. Ausgangslage und Feedback
 
@@ -225,8 +225,8 @@ Die Anwendung hat fünf Ansichten: Auffällige Zeitfenster (Start), Jahresverlau
 
 | Start | Befehl | Stand |
 |---|---|---|
-| Lokal | `python -m teil2.app`, dann http://localhost:5000 | ausgeführt und im Browser geprüft (Linux) |
-| Container | `docker compose up --build` | Im Review Schwerpunkt B gebaut und gestartet, aber auf einem Ersatz-Basisimage statt `python:3.12-slim`. **Auf einem Rechner der Gruppe mit Docker Desktop noch nicht ausgeführt** (Aufgabe A3) |
+| Lokal | `python -m teil2.app`, dann http://localhost:5000 | ausgeführt und im Browser geprüft (Linux). Am 8.12. auf einem Laptop der Gruppe ausgeführt (Windows 11, Python 3.14.5): 27 Tests bestanden, `/health` meldet ok |
+| Container | `docker compose up --build` | Am 8.12. auf einem Rechner von GitHub (GitHub Actions, Ubuntu) mit dem offiziellen Image `python:3.12-slim` gebaut und gestartet: 27 Tests im Build bestanden, Healthcheck `healthy`, `/health` meldet ok, Stoppen in 0,5 s (`.github/workflows/docker-pruefen.yml` im Branch `ci-docker-test`). Zuvor im Review Schwerpunkt B auf einem Ersatz-Basisimage. **Auf einem Rechner der Gruppe mit Docker noch nicht ausgeführt** (Aufgabe A3) |
 | Produktionsserver | `gunicorn 'teil2.app:create_app()'` | ausgeführt (Linux) |
 
 Der Aufbau folgt dem Kursbeispiel «Webbasiertes Deployment mit Docker & Flask» (Kursfolien Serving, PDF-S. 19–21). Im Container werden die Serving-Tabellen beim Build neu erzeugt und die Tests ausgeführt. Ein Image mit veraltetem oder fehlerhaftem Stand entsteht so nicht.
@@ -241,7 +241,7 @@ Der Aufbau folgt dem Kursbeispiel «Webbasiertes Deployment mit Docker & Flask»
 4. **Bevölkerung als Gewicht.** Swissgrid weist den Verbrauch nur für 11 Kantone einzeln aus, für die übrigen 15 in 7 Gruppen. Mit der Bevölkerung als Gewicht zählen Kantone mit viel Industrie zu wenig. Eine Gegenrechnung mit den regionalen Verbrauchsreihen ist offen.
 5. **Kennzahl ohne Ursache.** Die Kennzahl zeigt Abweichungen. Wetter, Preise und Ferien sind nicht verknüpft.
 6. **Speichertest.** Synthetische Zusatzjahre, eine Maschine, warmer Cache, keine gleichzeitigen Zugriffe, ohne HTTP und Browser. Die Zeiten schwanken zwischen Läufen.
-7. **Deployment.** Docker-Build nur im Review und auf einem Ersatz-Basisimage, kein Test unter Windows oder macOS, kein Rechner der Gruppe.
+7. **Deployment.** Der Docker-Build lief auf GitHub und im Review, aber auf keinem Rechner der Gruppe. Lokal ist die Anwendung unter Linux und Windows 11 geprüft, unter macOS nicht.
 8. **Regelblock.** Er deckt sich nicht exakt mit der Landesgrenze (Abweichung laut Swissgrid unter 2 Prozent). Die Feiertagsgewichte beziehen sich auf die Schweiz.
 
 ## 9. Offene Punkte bis zur Schlussabgabe
