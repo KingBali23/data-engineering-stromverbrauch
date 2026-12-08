@@ -22,6 +22,16 @@ Eine Energieanalyse-Abteilung soll Zeitfenster finden, die eine vertiefte Unters
 
 Der vollständige Bericht steht in `docs/PROJEKTBERICHT_TEIL2.md`.
 
+## Aufteilung in der Gruppe
+
+Der Zwischenstand ist gemeinsam entstanden. Jedes Mitglied verantwortet eine Forschungsfrage, vertritt sie im Kolloquium und führt sie bis zur Schlussabgabe weiter (festgelegt am 8.12.2026).
+
+| | Erik Rutzer | Hebert Ordonez Rangel | Kashif Ahmed |
+|---|---|---|---|
+| Schwerpunkt | F1 Kennzahl und Nutzen des Dashboards | F2 Feiertage und Hypothesentest | F3 Speicher, Dashboard, Docker |
+| Kolloquium am 16.12. | Folien 1 bis 5 | Folien 6 bis 8 | Folien 9 bis 12 mit Demo |
+| Bis 13.1. | Kennzahl mit der Ausreisser-Markierung aus Teil 1 vergleichen, Anwendungsfall schärfen | Feiertagstabelle korrigieren, mit dem Regionalverbrauch gegenrechnen, Test mit weiteren echten Jahren | Stundentabelle anpassen und neu messen, Antwortzeit über HTTP, Docker auf einem eigenen Rechner |
+
 ## Start
 
 Python 3.12 oder neuer. Den ganzen Ordner entpacken und im Terminal in diesen Ordner wechseln.

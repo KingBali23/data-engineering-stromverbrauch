@@ -3,7 +3,7 @@
 Gruppe 8, Mittwoch, 16. Dezember 2026, 19:12 bis 19:27 Uhr, Diskussion bis 19:35 Uhr.
 Folien: `Stromverbrauch_Teil2_Zwischenstand.pptx`. Dieselben Stichworte stehen in den Notizen der Folien.
 
-Die Dozierenden empfehlen, frei zu sprechen (Moodle-Ankündigung vom 24.11.). Hier stehen deshalb Stichworte und keine ausformulierten Texte. Die Aufteilung ist ein Vorschlag: dreimal fünf Minuten.
+Die Dozierenden empfehlen, frei zu sprechen (Moodle-Ankündigung vom 24.11.). Hier stehen deshalb Stichworte und keine ausformulierten Texte. Die Aufteilung hat die Gruppe am 8.12. festgelegt: dreimal fünf Minuten, je eine Forschungsfrage pro Person.
 
 ## Ablauf
 
