@@ -1,0 +1,901 @@
+{
+  "source": {
+    "core_db_sha256": "f48f8d4bacc4eb0033f4f063e205dfdb0b3f12e41bac0187f60515da27272e16",
+    "contract_version": "1.0",
+    "first_date": "2024-01-01",
+    "last_date": "2024-12-31",
+    "holiday_threshold": "0.5",
+    "window_days": "28"
+  },
+  "kennzahl": {
+    "days_with_expected_value": 366,
+    "abs_deviation_pct": {
+      "median": 2.5748122632993127,
+      "p75": 4.9784861489009336,
+      "p90": 8.889785136685406,
+      "max": 20.45154124966868
+    },
+    "default_threshold_pct": 10.0,
+    "threshold_sensitivity": [
+      {
+        "threshold_pct": 5.0,
+        "flagged_days": 90,
+        "windows": 34
+      },
+      {
+        "threshold_pct": 7.5,
+        "flagged_days": 53,
+        "windows": 19
+      },
+      {
+        "threshold_pct": 10.0,
+        "flagged_days": 29,
+        "windows": 11
+      },
+      {
+        "threshold_pct": 12.5,
+        "flagged_days": 20,
+        "windows": 8
+      },
+      {
+        "threshold_pct": 15.0,
+        "flagged_days": 10,
+        "windows": 4
+      }
+    ],
+    "windows_at_default": [
+      {
+        "start": "2024-01-09",
+        "end": "2024-01-14",
+        "days": 6,
+        "direction": "über Erwartung",
+        "mean_deviation_pct": 13.571776022643562,
+        "max_abs_deviation_pct": 16.214688164511966,
+        "energy_gap_gwh": 134.57644259450007,
+        "day_types": [
+          "Samstag",
+          "Sonn-/Feiertag",
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-01-01",
+        "end": "2024-01-04",
+        "days": 4,
+        "direction": "unter Erwartung",
+        "mean_deviation_pct": -16.026303730278805,
+        "max_abs_deviation_pct": -20.45154124966868,
+        "energy_gap_gwh": -114.55805146249995,
+        "day_types": [
+          "Sonn-/Feiertag",
+          "Werktag"
+        ],
+        "holidays": [
+          "Neujahrstag (100%)",
+          "Berchtoldstag (38%)"
+        ]
+      },
+      {
+        "start": "2024-04-20",
+        "end": "2024-04-24",
+        "days": 5,
+        "direction": "über Erwartung",
+        "mean_deviation_pct": 15.341310858628294,
+        "max_abs_deviation_pct": 17.674791964183857,
+        "energy_gap_gwh": 102.84601587175001,
+        "day_types": [
+          "Samstag",
+          "Sonn-/Feiertag",
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-01-19",
+        "end": "2024-01-22",
+        "days": 4,
+        "direction": "über Erwartung",
+        "mean_deviation_pct": 15.19801479120115,
+        "max_abs_deviation_pct": 18.603939842263582,
+        "energy_gap_gwh": 95.34441856200004,
+        "day_types": [
+          "Samstag",
+          "Sonn-/Feiertag",
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-11-21",
+        "end": "2024-11-23",
+        "days": 3,
+        "direction": "über Erwartung",
+        "mean_deviation_pct": 10.328653935978254,
+        "max_abs_deviation_pct": 10.689048289428147,
+        "energy_gap_gwh": 52.40352427,
+        "day_types": [
+          "Samstag",
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-04-07",
+        "end": "2024-04-08",
+        "days": 2,
+        "direction": "unter Erwartung",
+        "mean_deviation_pct": -12.74832016293182,
+        "max_abs_deviation_pct": -13.119153350238518,
+        "energy_gap_gwh": -35.604533491250024,
+        "day_types": [
+          "Sonn-/Feiertag",
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-05-10",
+        "end": "2024-05-10",
+        "days": 1,
+        "direction": "unter Erwartung",
+        "mean_deviation_pct": -14.15664899813959,
+        "max_abs_deviation_pct": -14.15664899813959,
+        "energy_gap_gwh": -19.90160869625002,
+        "day_types": [
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-01-16",
+        "end": "2024-01-16",
+        "days": 1,
+        "direction": "über Erwartung",
+        "mean_deviation_pct": 10.377822012631139,
+        "max_abs_deviation_pct": 10.377822012631139,
+        "energy_gap_gwh": 18.096905165499958,
+        "day_types": [
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-08-02",
+        "end": "2024-08-02",
+        "days": 1,
+        "direction": "unter Erwartung",
+        "mean_deviation_pct": -12.560320428382193,
+        "max_abs_deviation_pct": -12.560320428382193,
+        "energy_gap_gwh": -16.416338454000005,
+        "day_types": [
+          "Werktag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-04-14",
+        "end": "2024-04-14",
+        "days": 1,
+        "direction": "unter Erwartung",
+        "mean_deviation_pct": -11.187766937049984,
+        "max_abs_deviation_pct": -11.187766937049984,
+        "energy_gap_gwh": -13.459356283000023,
+        "day_types": [
+          "Sonn-/Feiertag"
+        ],
+        "holidays": []
+      },
+      {
+        "start": "2024-03-31",
+        "end": "2024-03-31",
+        "days": 1,
+        "direction": "unter Erwartung",
+        "mean_deviation_pct": -10.047953584714989,
+        "max_abs_deviation_pct": -10.047953584714989,
+        "energy_gap_gwh": -12.525084600453125,
+        "day_types": [
+          "Sonn-/Feiertag"
+        ],
+        "holidays": []
+      }
+    ],
+    "without_holiday_handling": {
+      "flagged_days": 36,
+      "flagged_days_that_are_holidays": 8,
+      "top10": [
+        {
+          "date": "2024-01-01",
+          "weekday": "Mo",
+          "deviation_pct": -25.82518617575157,
+          "holiday": "Neujahrstag"
+        },
+        {
+          "date": "2024-04-21",
+          "weekday": "So",
+          "deviation_pct": 22.17569622478989,
+          "holiday": null
+        },
+        {
+          "date": "2024-05-20",
+          "weekday": "Mo",
+          "deviation_pct": -21.245319138229895,
+          "holiday": "Pfingstmontag"
+        },
+        {
+          "date": "2024-01-02",
+          "weekday": "Di",
+          "deviation_pct": -19.72577713472879,
+          "holiday": null
+        },
+        {
+          "date": "2024-04-01",
+          "weekday": "Mo",
+          "deviation_pct": -19.434575341565512,
+          "holiday": "Ostermontag"
+        },
+        {
+          "date": "2024-01-20",
+          "weekday": "Sa",
+          "deviation_pct": 18.603939842263582,
+          "holiday": null
+        },
+        {
+          "date": "2024-08-01",
+          "weekday": "Do",
+          "deviation_pct": -18.42256133459151,
+          "holiday": "Nationalfeiertag"
+        },
+        {
+          "date": "2024-03-29",
+          "weekday": "Fr",
+          "deviation_pct": -18.18520469180798,
+          "holiday": "Karfreitag"
+        },
+        {
+          "date": "2024-05-09",
+          "weekday": "Do",
+          "deviation_pct": -17.563287320420503,
+          "holiday": "Auffahrt"
+        },
+        {
+          "date": "2024-04-22",
+          "weekday": "Mo",
+          "deviation_pct": 16.586245591898724,
+          "holiday": null
+        }
+      ],
+      "top10_holidays": 6
+    },
+    "with_holiday_handling": {
+      "flagged_days": 29,
+      "flagged_days_that_are_holidays": 1,
+      "top10": [
+        {
+          "date": "2024-01-02",
+          "weekday": "Di",
+          "deviation_pct": -20.45154124966868,
+          "holiday": null
+        },
+        {
+          "date": "2024-01-20",
+          "weekday": "Sa",
+          "deviation_pct": 18.603939842263582,
+          "holiday": null
+        },
+        {
+          "date": "2024-01-21",
+          "weekday": "So",
+          "deviation_pct": 18.402272996732037,
+          "holiday": null
+        },
+        {
+          "date": "2024-04-21",
+          "weekday": "So",
+          "deviation_pct": 17.674791964183857,
+          "holiday": null
+        },
+        {
+          "date": "2024-01-03",
+          "weekday": "Mi",
+          "deviation_pct": -16.78163845014277,
+          "holiday": null
+        },
+        {
+          "date": "2024-01-13",
+          "weekday": "Sa",
+          "deviation_pct": 16.214688164511966,
+          "holiday": null
+        },
+        {
+          "date": "2024-04-23",
+          "weekday": "Di",
+          "deviation_pct": 15.90383294465465,
+          "holiday": null
+        },
+        {
+          "date": "2024-01-14",
+          "weekday": "So",
+          "deviation_pct": 15.567273982045876,
+          "holiday": null
+        },
+        {
+          "date": "2024-04-20",
+          "weekday": "Sa",
+          "deviation_pct": 15.220954845591889,
+          "holiday": null
+        },
+        {
+          "date": "2024-04-22",
+          "weekday": "Mo",
+          "deviation_pct": 15.158571669171106,
+          "holiday": null
+        }
+      ],
+      "top10_holidays": 0
+    },
+    "holidays_against_sundays": [
+      {
+        "date": "2024-01-01",
+        "name": "Neujahrstag",
+        "deviation_pct": -13.98278058129103
+      },
+      {
+        "date": "2024-03-29",
+        "name": "Karfreitag",
+        "deviation_pct": -2.494951047119749
+      },
+      {
+        "date": "2024-04-01",
+        "name": "Ostermontag",
+        "deviation_pct": -2.134712889445999
+      },
+      {
+        "date": "2024-05-09",
+        "name": "Auffahrt",
+        "deviation_pct": 5.7096033126987304
+      },
+      {
+        "date": "2024-05-20",
+        "name": "Pfingstmontag",
+        "deviation_pct": 0.07321557455759953
+      },
+      {
+        "date": "2024-08-01",
+        "name": "Nationalfeiertag",
+        "deviation_pct": 1.4991073395584902
+      },
+      {
+        "date": "2024-12-25",
+        "name": "Weihnachten",
+        "deviation_pct": -2.250882462307
+      },
+      {
+        "date": "2024-12-26",
+        "name": "Stephanstag",
+        "deviation_pct": 2.579222993836666
+      }
+    ]
+  },
+  "feiertage": {
+    "hypothesis": {
+      "h0": "Die mittlere Differenz Feiertag minus vergleichbare Werktage ist >= 0 MW.",
+      "h1": "Die mittlere Differenz ist < 0 MW.",
+      "rule": "Mo-Fr-Tage mit gesetzlichem Feiertag fuer >= 50% der Bevoelkerung; Referenz: gleicher Wochentag +/- 1 und +/- 2 Wochen ohne kantonalen Feiertag, mindestens 2 Tage.",
+      "test": "Exakter Vorzeichen-Permutationstest, einseitig",
+      "alpha": 0.05,
+      "n": 8,
+      "mean_difference": -1207.0759010036895,
+      "combinations": 256,
+      "as_extreme": 1,
+      "p_one_sided": 0.00390625,
+      "smallest_possible_p": 0.00390625,
+      "mean_difference_pct": -18.0555464689194,
+      "min_difference_pct": -28.030153346425145,
+      "max_difference_pct": -11.9524516977015,
+      "decision": "H0 verworfen"
+    },
+    "ordinary_weekdays_same_construction": {
+      "n": 242,
+      "median_pct": -0.13705108272825478,
+      "p05_pct": -7.478653915731188,
+      "p95_pct": 7.764311979855653,
+      "min_pct": -20.03686912427819,
+      "share_at_or_below_weakest_holiday": 0.024793388429752067,
+      "count_at_or_below_weakest_holiday": 6
+    },
+    "holiday_share_relation": {
+      "n": 20,
+      "rho": -0.8700995688889354,
+      "repetitions": 100000,
+      "seed": 20261205,
+      "p_one_sided": 9.99990000099999e-06,
+      "note": "Alle Mo-Fr-Tage mit Feiertagsanteil > 0. Explorativ."
+    },
+    "weekday_profile_year": {
+      "max_abs_difference_pct": 0.8484115823098354,
+      "mean_difference_pct": -0.4418021182600551,
+      "hours": [
+        {
+          "hour": 0,
+          "werktag_ohne_feiertage_mw": 5469.495206003937,
+          "mo_fr_mit_feiertagen_mw": 5468.315303990936,
+          "feiertage_mw": 5430.853415078125,
+          "sonn_feiertag_mw": 5263.154805125,
+          "samstag_mw": 5657.042821163462,
+          "difference_pct": -0.02157241150345811
+        },
+        {
+          "hour": 1,
+          "werktag_ohne_feiertage_mw": 5299.064494652559,
+          "mo_fr_mit_feiertagen_mw": 5298.540678430821,
+          "feiertage_mw": 5281.909513390625,
+          "sonn_feiertag_mw": 5086.39333885625,
+          "samstag_mw": 5442.73437070673,
+          "difference_pct": -0.009885069756500258
+        },
+        {
+          "hour": 2,
+          "werktag_ohne_feiertage_mw": 5184.228854059054,
+          "mo_fr_mit_feiertagen_mw": 5182.905489506202,
+          "feiertage_mw": 5140.888664953125,
+          "sonn_feiertag_mw": 4945.691740452083,
+          "samstag_mw": 5264.574147485577,
+          "difference_pct": -0.025526738693575173
+        },
+        {
+          "hour": 3,
+          "werktag_ohne_feiertage_mw": 5068.578890735236,
+          "mo_fr_mit_feiertagen_mw": 5066.293035494752,
+          "feiertage_mw": 4993.7171316093745,
+          "sonn_feiertag_mw": 4810.852402954167,
+          "samstag_mw": 5077.951326528846,
+          "difference_pct": -0.04509854319644503
+        },
+        {
+          "hour": 4,
+          "werktag_ohne_feiertage_mw": 5029.719709434055,
+          "mo_fr_mit_feiertagen_mw": 5024.816484992367,
+          "feiertage_mw": 4869.13910896875,
+          "sonn_feiertag_mw": 4679.995363520834,
+          "samstag_mw": 4924.9140311346155,
+          "difference_pct": -0.09748504340096159
+        },
+        {
+          "hour": 5,
+          "werktag_ohne_feiertage_mw": 5432.596535204724,
+          "mo_fr_mit_feiertagen_mw": 5417.410867608779,
+          "feiertage_mw": 4935.2659214375,
+          "sonn_feiertag_mw": 4703.555970941667,
+          "samstag_mw": 5014.280497990385,
+          "difference_pct": -0.2795287207054291
+        },
+        {
+          "hour": 6,
+          "werktag_ohne_feiertage_mw": 6223.271653840551,
+          "mo_fr_mit_feiertagen_mw": 6186.731490990458,
+          "feiertage_mw": 5026.5813204999995,
+          "sonn_feiertag_mw": 4774.6578528499995,
+          "samstag_mw": 5212.432768899039,
+          "difference_pct": -0.5871535887002968
+        },
+        {
+          "hour": 7,
+          "werktag_ohne_feiertage_mw": 6931.861310954724,
+          "mo_fr_mit_feiertagen_mw": 6874.5099955200385,
+          "feiertage_mw": 5053.60573046875,
+          "sonn_feiertag_mw": 4836.423271916667,
+          "samstag_mw": 5371.792814240384,
+          "difference_pct": -0.8273580913116483
+        },
+        {
+          "hour": 8,
+          "werktag_ohne_feiertage_mw": 7236.640826712598,
+          "mo_fr_mit_feiertagen_mw": 7175.244327768606,
+          "feiertage_mw": 5225.905486296875,
+          "sonn_feiertag_mw": 5026.650697862499,
+          "samstag_mw": 5628.650108384615,
+          "difference_pct": -0.8484115823098354
+        },
+        {
+          "hour": 9,
+          "werktag_ohne_feiertage_mw": 7183.908334540354,
+          "mo_fr_mit_feiertagen_mw": 7129.630035335401,
+          "feiertage_mw": 5406.294035578125,
+          "sonn_feiertag_mw": 5214.189869883334,
+          "samstag_mw": 5786.86117454327,
+          "difference_pct": -0.7555538945838485
+        },
+        {
+          "hour": 10,
+          "werktag_ohne_feiertage_mw": 7183.469199558071,
+          "mo_fr_mit_feiertagen_mw": 7131.22957243416,
+          "feiertage_mw": 5472.62141125,
+          "sonn_feiertag_mw": 5310.443427497917,
+          "samstag_mw": 5807.978793697115,
+          "difference_pct": -0.7272200335615582
+        },
+        {
+          "hour": 11,
+          "werktag_ohne_feiertage_mw": 7199.54946350689,
+          "mo_fr_mit_feiertagen_mw": 7145.519075688931,
+          "feiertage_mw": 5430.05426246875,
+          "sonn_feiertag_mw": 5370.054325541667,
+          "samstag_mw": 5815.789216884616,
+          "difference_pct": -0.7504690132601879
+        },
+        {
+          "hour": 12,
+          "werktag_ohne_feiertage_mw": 6864.946426791339,
+          "mo_fr_mit_feiertagen_mw": 6822.352601870229,
+          "feiertage_mw": 5469.998660625,
+          "sonn_feiertag_mw": 5387.4842510625,
+          "samstag_mw": 5766.8005946250005,
+          "difference_pct": -0.6204538575112903
+        },
+        {
+          "hour": 13,
+          "werktag_ohne_feiertage_mw": 6782.723331274606,
+          "mo_fr_mit_feiertagen_mw": 6736.968621801527,
+          "feiertage_mw": 5284.25659603125,
+          "sonn_feiertag_mw": 5201.374429666667,
+          "samstag_mw": 5648.643839331731,
+          "difference_pct": -0.6745772640040847
+        },
+        {
+          "hour": 14,
+          "werktag_ohne_feiertage_mw": 6662.322270728346,
+          "mo_fr_mit_feiertagen_mw": 6616.393655097328,
+          "feiertage_mw": 5158.1601088125,
+          "sonn_feiertag_mw": 5051.520002964583,
+          "samstag_mw": 5554.506935076924,
+          "difference_pct": -0.6893784744219088
+        },
+        {
+          "hour": 15,
+          "werktag_ohne_feiertage_mw": 6622.344174734251,
+          "mo_fr_mit_feiertagen_mw": 6578.801865626909,
+          "feiertage_mw": 5196.33355146875,
+          "sonn_feiertag_mw": 5061.659368466667,
+          "samstag_mw": 5539.5558521250005,
+          "difference_pct": -0.6575059821485328
+        },
+        {
+          "hour": 16,
+          "werktag_ohne_feiertage_mw": 6681.866198330708,
+          "mo_fr_mit_feiertagen_mw": 6642.278554864982,
+          "feiertage_mw": 5385.370874828125,
+          "sonn_feiertag_mw": 5272.3367397375,
+          "samstag_mw": 5666.2941356923075,
+          "difference_pct": -0.5924638759695092
+        },
+        {
+          "hour": 17,
+          "werktag_ohne_feiertage_mw": 6848.8089330935045,
+          "mo_fr_mit_feiertagen_mw": 6814.354259415077,
+          "feiertage_mw": 5720.418370125,
+          "sonn_feiertag_mw": 5701.9420936999995,
+          "samstag_mw": 5956.536795543269,
+          "difference_pct": -0.503075410849067
+        },
+        {
+          "hour": 18,
+          "werktag_ohne_feiertage_mw": 7050.533192061023,
+          "mo_fr_mit_feiertagen_mw": 7017.062733140744,
+          "feiertage_mw": 5954.375662421875,
+          "sonn_feiertag_mw": 6036.92307458125,
+          "samstag_mw": 6183.918252764423,
+          "difference_pct": -0.4747223792658316
+        },
+        {
+          "hour": 19,
+          "werktag_ohne_feiertage_mw": 6925.686010205708,
+          "mo_fr_mit_feiertagen_mw": 6896.575137931774,
+          "feiertage_mw": 5972.304943234375,
+          "sonn_feiertag_mw": 6024.385097314584,
+          "samstag_mw": 6116.0429005240385,
+          "difference_pct": -0.42033196756300795
+        },
+        {
+          "hour": 20,
+          "werktag_ohne_feiertage_mw": 6647.10273969685,
+          "mo_fr_mit_feiertagen_mw": 6623.54485441269,
+          "feiertage_mw": 5875.581996640625,
+          "sonn_feiertag_mw": 5865.494275704167,
+          "samstag_mw": 5923.592172091347,
+          "difference_pct": -0.3544083220418879
+        },
+        {
+          "hour": 21,
+          "werktag_ohne_feiertage_mw": 6348.503868787402,
+          "mo_fr_mit_feiertagen_mw": 6330.464950595419,
+          "feiertage_mw": 5757.729298,
+          "sonn_feiertag_mw": 5679.3383041937495,
+          "samstag_mw": 5730.942558673078,
+          "difference_pct": -0.2841443994493183
+        },
+        {
+          "hour": 22,
+          "werktag_ohne_feiertage_mw": 6155.837498819882,
+          "mo_fr_mit_feiertagen_mw": 6142.842502660305,
+          "feiertage_mw": 5730.25137459375,
+          "sonn_feiertag_mw": 5589.01173893125,
+          "samstag_mw": 5654.174709629808,
+          "difference_pct": -0.21110037687102515
+        },
+        {
+          "hour": 23,
+          "werktag_ohne_feiertage_mw": 5808.998013024606,
+          "mo_fr_mit_feiertagen_mw": 5800.526995364981,
+          "feiertage_mw": 5531.572184671875,
+          "sonn_feiertag_mw": 5296.915719489583,
+          "samstag_mw": 5403.594220499999,
+          "difference_pct": -0.14582579716211447
+        }
+      ]
+    },
+    "weekday_level_by_month": [
+      {
+        "month": 1,
+        "holidays": 1,
+        "mo_fr_days": 23,
+        "mo_fr_mit_feiertagen_mw": 7419.463939224184,
+        "werktag_ohne_feiertage_mw": 7496.116484369792,
+        "difference_pct": -1.0225634207450762
+      },
+      {
+        "month": 2,
+        "holidays": 0,
+        "mo_fr_days": 21,
+        "mo_fr_mit_feiertagen_mw": 6949.638543434276,
+        "werktag_ohne_feiertage_mw": 6949.638543434276,
+        "difference_pct": 0.0
+      },
+      {
+        "month": 3,
+        "holidays": 1,
+        "mo_fr_days": 21,
+        "mo_fr_mit_feiertagen_mw": 6629.707879643353,
+        "werktag_ohne_feiertage_mw": 6693.631470432291,
+        "difference_pct": -0.9549911893313352
+      },
+      {
+        "month": 4,
+        "holidays": 1,
+        "mo_fr_days": 22,
+        "mo_fr_mit_feiertagen_mw": 6241.576787871449,
+        "werktag_ohne_feiertage_mw": 6289.413656919394,
+        "difference_pct": -0.7605934616069834
+      },
+      {
+        "month": 5,
+        "holidays": 2,
+        "mo_fr_days": 23,
+        "mo_fr_mit_feiertagen_mw": 5722.882658003849,
+        "werktag_ohne_feiertage_mw": 5820.455235159475,
+        "difference_pct": -1.6763736376876708
+      },
+      {
+        "month": 6,
+        "holidays": 0,
+        "mo_fr_days": 20,
+        "mo_fr_mit_feiertagen_mw": 5654.918032794792,
+        "werktag_ohne_feiertage_mw": 5654.918032794792,
+        "difference_pct": 0.0
+      },
+      {
+        "month": 7,
+        "holidays": 0,
+        "mo_fr_days": 23,
+        "mo_fr_mit_feiertagen_mw": 5405.713113307745,
+        "werktag_ohne_feiertage_mw": 5405.713113307745,
+        "difference_pct": 0.0
+      },
+      {
+        "month": 8,
+        "holidays": 1,
+        "mo_fr_days": 22,
+        "mo_fr_mit_feiertagen_mw": 5413.362019984138,
+        "werktag_ohne_feiertage_mw": 5460.002375352431,
+        "difference_pct": -0.8542185911646701
+      },
+      {
+        "month": 9,
+        "holidays": 0,
+        "mo_fr_days": 21,
+        "mo_fr_mit_feiertagen_mw": 5922.960848291418,
+        "werktag_ohne_feiertage_mw": 5922.960848291418,
+        "difference_pct": 0.0
+      },
+      {
+        "month": 10,
+        "holidays": 0,
+        "mo_fr_days": 23,
+        "mo_fr_mit_feiertagen_mw": 6215.266730032835,
+        "werktag_ohne_feiertage_mw": 6215.266730032835,
+        "difference_pct": 0.0
+      },
+      {
+        "month": 11,
+        "holidays": 0,
+        "mo_fr_days": 21,
+        "mo_fr_mit_feiertagen_mw": 7123.7152527695935,
+        "werktag_ohne_feiertage_mw": 7123.7152527695935,
+        "difference_pct": 0.0
+      },
+      {
+        "month": 12,
+        "holidays": 2,
+        "mo_fr_days": 22,
+        "mo_fr_mit_feiertagen_mw": 7384.977530441998,
+        "werktag_ohne_feiertage_mw": 7476.022238132292,
+        "difference_pct": -1.2178228580689607
+      }
+    ],
+    "threshold_sensitivity": [
+      {
+        "threshold": 0.25,
+        "mo_fr_days_as_holiday": 13
+      },
+      {
+        "threshold": 0.5,
+        "mo_fr_days_as_holiday": 8
+      },
+      {
+        "threshold": 0.9,
+        "mo_fr_days_as_holiday": 4
+      }
+    ]
+  },
+  "robustheit": {
+    "note": "Zusaetzliche Pruefungen nach der Review-Runde vom 8.12.2026. Explorativ.",
+    "test_variants": {
+      "ohne_jahresrand": {
+        "n": 5,
+        "mean_difference": -994.2417104329861,
+        "combinations": 32,
+        "as_extreme": 1,
+        "p_one_sided": 0.03125,
+        "smallest_possible_p": 0.03125,
+        "mean_difference_pct_of_days": -16.915479671910816
+      },
+      "benachbarte_feiertage_als_block": {
+        "n": 6,
+        "mean_difference": -1274.1402506129923,
+        "combinations": 64,
+        "as_extreme": 1,
+        "p_one_sided": 0.015625,
+        "smallest_possible_p": 0.015625,
+        "mean_difference_pct_of_days": -18.0555464689194
+      },
+      "ohne_jahresrand_und_als_block": {
+        "n": 4,
+        "mean_difference": -1046.4257806974827,
+        "combinations": 16,
+        "as_extreme": 1,
+        "p_one_sided": 0.0625,
+        "smallest_possible_p": 0.0625,
+        "mean_difference_pct_of_days": -16.915479671910816
+      }
+    },
+    "year_edge": {
+      "excluded": [
+        {
+          "date": "2024-01-01",
+          "name": "Neujahrstag",
+          "reference_days": 2
+        },
+        {
+          "date": "2024-12-25",
+          "name": "Weihnachten",
+          "reference_days": 2
+        },
+        {
+          "date": "2024-12-26",
+          "name": "Stephanstag",
+          "reference_days": 2
+        }
+      ],
+      "reference_days_per_holiday": {
+        "2024-01-01": 2,
+        "2024-03-29": 4,
+        "2024-04-01": 4,
+        "2024-05-09": 4,
+        "2024-05-20": 4,
+        "2024-08-01": 3,
+        "2024-12-25": 2,
+        "2024-12-26": 2
+      }
+    },
+    "holidays_against_pure_sundays": [
+      {
+        "date": "2024-01-01",
+        "name": "Neujahrstag",
+        "sundays": 4,
+        "deviation_vs_sundays_pct": -13.982780581291031,
+        "deviation_vs_day_type_pct": -13.98278058129103
+      },
+      {
+        "date": "2024-03-29",
+        "name": "Karfreitag",
+        "sundays": 8,
+        "deviation_vs_sundays_pct": -3.5375882390358715,
+        "deviation_vs_day_type_pct": -2.494951047119749
+      },
+      {
+        "date": "2024-04-01",
+        "name": "Ostermontag",
+        "sundays": 8,
+        "deviation_vs_sundays_pct": -0.2555415000654704,
+        "deviation_vs_day_type_pct": -2.134712889445999
+      },
+      {
+        "date": "2024-05-09",
+        "name": "Auffahrt",
+        "sundays": 8,
+        "deviation_vs_sundays_pct": 4.697203887333945,
+        "deviation_vs_day_type_pct": 5.7096033126987304
+      },
+      {
+        "date": "2024-05-20",
+        "name": "Pfingstmontag",
+        "sundays": 8,
+        "deviation_vs_sundays_pct": 0.5418138998174005,
+        "deviation_vs_day_type_pct": 0.07321557455759953
+      },
+      {
+        "date": "2024-08-01",
+        "name": "Nationalfeiertag",
+        "sundays": 8,
+        "deviation_vs_sundays_pct": 1.499107339558492,
+        "deviation_vs_day_type_pct": 1.4991073395584902
+      },
+      {
+        "date": "2024-12-25",
+        "name": "Weihnachten",
+        "sundays": 5,
+        "deviation_vs_sundays_pct": -2.216531409141631,
+        "deviation_vs_day_type_pct": -2.250882462307
+      },
+      {
+        "date": "2024-12-26",
+        "name": "Stephanstag",
+        "sundays": 5,
+        "deviation_vs_sundays_pct": 1.9566855676212969,
+        "deviation_vs_day_type_pct": 2.579222993836666
+      }
+    ],
+    "max_abs_deviation_vs_sundays_without_first_day_pct": 4.697203887333945,
+    "hourly_profile_mean_abs_distance": {
+      "sonntage_pct": 3.2112524465803216,
+      "sonn_feiertag_pct": 2.768258164845853,
+      "werktag_pct": 14.469019373016888
+    },
+    "window_sensitivity": [
+      {
+        "window_days": 21,
+        "windows": 10,
+        "flagged_days": 24,
+        "days_without_value": 3,
+        "first_day_deviation_pct": null,
+        "first_day_comparable_days": 3
+      },
+      {
+        "window_days": 28,
+        "windows": 11,
+        "flagged_days": 29,
+        "days_without_value": 0,
+        "first_day_deviation_pct": -13.98278058129103,
+        "first_day_comparable_days": 4
+      },
+      {
+        "window_days": 35,
+        "windows": 11,
+        "flagged_days": 29,
+        "days_without_value": 0,
+        "first_day_deviation_pct": -9.39156830430102,
+        "first_day_comparable_days": 5
+      }
+    ]
+  }
+}

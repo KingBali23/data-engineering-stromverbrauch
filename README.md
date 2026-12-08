@@ -1,112 +1,119 @@
 # Stromverbrauch im Regelblock Schweiz 2024
 
-**Data Engineering HS26, ZHAW – Projektarbeit Teil 1, Gruppe 8**  
-Erik Rutzer · Kashif Ahmed · Hebert Ordonez Rangel
+**Data Engineering HS26, ZHAW. Projektarbeit Gruppe 8:** Erik Rutzer, Kashif Ahmed, Hebert Ordonez Rangel
 
-## Einstieg
+Dieser Stand ist der **Zwischenstand von Teil 2** (8. Dezember 2026, nach der Review-Runde der Gruppe, siehe `reviews/ZUSAMMENFUEHRUNG.md`). Teil 1 liegt unverändert im Branch `abgabe-teil1` und ist in `docs/README_TEIL1.md` beschrieben.
 
-- **Ausgeführte Analyse:** `notebooks/01_Stromverbrauch_Teil1.ipynb`
-- **Lesefassung ohne Jupyter:** `notebooks/01_Stromverbrauch_Teil1.html`
-- **Präsentation:** `presentation/Stromverbrauch_Teil1.pptx` und PDF
-- **Sprechernotizen:** in der PPTX, zusätzlich `presentation/SPRECHNOTIZEN.md`
-- **Projektbericht:** `docs/PROJEKTBERICHT.md`
-- **Bewertungsabgleich:** `docs/ANFORDERUNGSABGLEICH.md`
-- **KI-Nutzung:** `KI_NUTZUNG.md`
+| Termin | Was |
+|---|---|
+| Di, 8. Dezember 2026, 23:59 | Zwischenstand und Folien auf GitHub |
+| Mi, 16. Dezember 2026, 19:12 bis 19:35 | Kolloquium Teil 2, Gruppe 8 (Termin von der Gruppe am 8.12. bestätigt) |
+| Mi, 13. Januar 2027, 23:59 | Schlussabgabe Teil 2 (wird bewertet) |
 
-Das Projekt untersucht Wochentags-, Tageszeit- und saisonale Muster des
-Endverbrauchs im Regelblock Schweiz. Es implementiert eine lokale Batch-Pipeline,
-eine SQLite-Datenbank und initiale Analyse/Bereinigung. Das Dashboard ist für
-Teil 2 geplant und wird hier nicht als bereits implementiert dargestellt.
+## Worum es in Teil 2 geht
 
-## Schnellstart unter Windows / VS Code
+Eine Energieanalyse-Abteilung soll Zeitfenster finden, die eine vertiefte Untersuchung lohnen. Das Dashboard zeigt dafür je Tag die **Abweichung vom Erwartungswert** vergleichbarer Tage. Drei Fragen aus dem Feedback zu Teil 1 bestimmen die Arbeit:
 
-1. Den gesamten ZIP-Inhalt entpacken. In VS Code **Datei → Ordner öffnen** und
-   den Ordner mit dieser README wählen. Rohdaten und `src` müssen zusammenbleiben.
-2. Python 3.12 sowie die VS-Code-Erweiterungen **Python** und **Jupyter** verwenden.
-3. Im VS-Code-Terminal (PowerShell) folgende Befehle ausführen:
+| Frage | Ergebnis im Zwischenstand |
+|---|---|
+| F1 Welche Kennzahl zeigt die Zeitfenster? | Abweichung vom Median vergleichbarer Tage. 2024: 11 Zeitfenster bei einer Schwelle von 10 %. |
+| F2 Was ändert die separate Behandlung von Feiertagen? | Acht Mo–Fr-Feiertage liegen im Mittel 18,1 % unter vergleichbaren Werktagen (p = 0,0039). Ohne Behandlung sind 6 der 10 grössten Abweichungen Feiertage. |
+| F3 Reicht SQLite für mehrere Jahre? | Bis 10 Jahre erfüllen mit Serving-Tabellen alle 6 Abfragen das Ziel von 100 ms. Bei 18 Jahren sind es 5 von 6: Das Stundenprofil verfehlt es (p95 126 ms im Referenzlauf, je nach Lauf 91 bis 181 ms). Eine gemessene Abhilfe ist noch nicht umgesetzt. Der Test nutzt synthetische Zusatzjahre. |
+
+Der vollständige Bericht steht in `docs/PROJEKTBERICHT_TEIL2.md`.
+
+## Start
+
+Python 3.12 oder neuer. Den ganzen Ordner entpacken und im Terminal in diesen Ordner wechseln.
+
+**Windows (PowerShell)**
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe run_all.py
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-teil2.txt
+.\.venv\Scripts\python.exe -m unittest discover -s teil2/tests -t . -v
+.\.venv\Scripts\python.exe run_teil2.py
+.\.venv\Scripts\python.exe -m teil2.app
 ```
 
-4. Notebook öffnen, oben **Kernel auswählen**, dann den Interpreter
-   `.venv\Scripts\python.exe` wählen. **Restart → Run All** ausführen.
-5. Wer Anaconda nutzt, kann alternativ eine Python-3.12-Umgebung anlegen,
-   dort `python -m pip install -r requirements.txt` ausführen und diesen Kernel wählen.
+**macOS und Linux**
 
-Die Installation lädt Python-Pakete. Danach ist keine Netzwerkverbindung nötig,
-solange die beigelegte Rohdatei vorhanden ist. Kein GitHub-, Cloud- oder
-Datenbankkonto ist zur Berechnung erforderlich.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-teil2.txt
+.venv/bin/python -m unittest discover -s teil2/tests -t . -v
+.venv/bin/python run_teil2.py
+.venv/bin/python -m teil2.app
+```
 
-Linux/macOS: `python3 -m venv .venv`, danach `.venv/bin/python` anstelle des
-Windows-Pfads verwenden. Der ausgelieferte Stand wurde unter Linux/Python 3.12
-ausgeführt. Die Windows-Anleitung verwendet portable Pfade, wurde jedoch nicht
-auf dem persönlichen Windows-Rechner der Gruppe getestet. Die Notebook-Zellen wurden
-sequenziell in einer frischen IPython-Sitzung ausgeführt und die Ausgaben gespeichert.
-Ein separater Jupyter-Kernelprozess konnte in der Erstellungsumgebung wegen gesperrter
-lokaler Socket-Verbindungen nicht gestartet werden. Ein Test in der persönlichen
-VS-Code-/Jupyter-Oberfläche steht daher noch aus.
+Danach im Browser **http://localhost:5000** öffnen. Beenden mit Strg+C.
 
-## Dateien und Datenfluss
+Unter macOS belegt oft der AirPlay-Empfänger den Port 5000. Dann mit `PORT=5001 .venv/bin/python -m teil2.app` starten und http://localhost:5001 öffnen. Für Docker in `docker-compose.yml` die Zeile `"5000:5000"` auf `"5001:5000"` ändern.
+
+- `run_teil2.py` baut die Serving-Tabellen und rechnet die Auswertungen neu (Sekunden). Mit `--speichertest` läuft zusätzlich der Speichertest (einige Minuten). Er überschreibt `teil2/results/speichertest.json`. Die Laufzeiten schwanken zwischen Läufen und Rechnern: jede Ergebnisdatei aufbewahren und den schlechtesten p95 berichten.
+- Die Abbildungen brauchen zusätzlich matplotlib: `pip install -r requirements.txt`.
+- Die Pipeline von Teil 1 muss nicht neu laufen. Die geprüfte Datenbank `data/processed/electricity.sqlite` liegt bei.
+
+**Mit Docker** (Docker Desktop muss laufen)
+
+```bash
+docker compose up --build
+```
+
+Danach ebenfalls http://localhost:5000. Der Build erzeugt die Serving-Tabellen im Image neu und führt die Tests aus. Im Review Schwerpunkt B lief der Build mit allen Tests durch, allerdings auf einem Ersatz-Basisimage statt `python:3.12-slim`. **Auf einem Rechner der Gruppe mit Docker Desktop wurde er noch nicht ausgeführt** (siehe `AUFGABEN.md`, A3).
+
+## Was liegt wo
 
 | Pfad | Inhalt |
 |---|---|
-| `data/raw/` | Unveränderte Swissgrid-XLSX und Herkunftsmanifest mit SHA-256 |
-| `src/pipeline.py` | Download bei Bedarf, Validierung, Zeitbehandlung, Speicherung |
-| `sql/schema.sql` | Tabellen, Constraints, Indizes und Tages-View |
-| `data/processed/` | SQLite-Datenbank und CSV der aufbereiteten Messungen |
-| `src/analysis.py` | Aggregationen, explorative Hypothesentests und Grafiken |
-| `results/` | Berechnete Tabellen, Kennzahlen, Qualitätsbericht und Abbildungen |
-| `tests/` | Fachliche Konsistenz- und Integritätstests |
-| `docs/` | Bericht, Quellen, Datenwörterbuch und Anforderungsabgleich |
+| `teil2/referenzdaten.py`, `data/reference/` | Feiertage je Kanton, Bevölkerung je Kanton, Feiertagsanteil |
+| `teil2/kennzahl.py` | Tagesart, Erwartungswert, Abweichung, Zeitfenster |
+| `teil2/build_serving.py`, `teil2/sql/serving_schema.sql` | Aufbau und Vertrag der Serving-Datenbank |
+| `teil2/queries.py` | Die sechs typischen Abfragen des Dashboards |
+| `teil2/app.py`, `teil2/web/` | Flask-Anwendung und Oberfläche |
+| `teil2/analyse.py`, `teil2/statistik.py` | Auswertung F1 und F2, exakter Permutationstest |
+| `teil2/benchmark_speicher.py` | Speichertest F3 |
+| `teil2/abbildungen.py`, `teil2/results/` | Abbildungen und alle Ergebniszahlen |
+| `teil2/tests/` | 27 Tests für Teil 2 (ohne Flask: 24 Tests, 2 übersprungene Einträge) |
+| `reviews/` | Drei Reviews vom 8.12., Zusammenführung mit Nachprüfung und den Entscheiden der Gruppe, Skripte zum Nachrechnen |
+| `.gitattributes` | Feste Zeilenenden für CSV, JSON und SQL, damit Prüfsummen unter Windows gleich bleiben |
+| `Dockerfile`, `docker-compose.yml`, `requirements-teil2.txt` | Deployment-Umgebung |
+| `docs/PROJEKTBERICHT_TEIL2.md`, `docs/QUELLEN_TEIL2.md` | Bericht und Quellen |
+| `presentation/` | Folien Teil 2 (PPTX, PDF), Stichworte, Folien Teil 1 |
+| `AUFGABEN.md` | Wer macht was bis wann |
+| `PRUEFANLEITUNG.md` | Schritt für Schritt: Stand ins Repository bringen, auf dem eigenen Rechner prüfen, Ergebnis eintragen |
+| `REVIEW_README.md` | Auftrag für das Review durch die KI-Modelle der Gruppe |
+| `KI_NUTZUNG.md` | Offenlegung der KI-Unterstützung |
+| `src/`, `sql/`, `tests/`, `notebooks/`, `results/`, `docs/PROJEKTBERICHT.md` | Teil 1, unverändert |
 
-**Einheiten:** Original kWh je Viertelstunde. Mittlere Leistung in MW = kWh × 4 / 1000.
-Energie wird summiert. Für Zeitfenstervergleiche dient die mittlere Leistung.
-Die Quellzeit ist das Intervallende. Kalendermerkmale beziehen sich auf den Beginn
-des Intervalls in Europe/Zurich. Der eindeutige Datenbankschlüssel steht in UTC.
+## Stand: umgesetzt, offen, geplant
 
-**Idempotenz:** Wiederholte Läufe erzeugen dieselben Fachdaten und Ergebnisse.
-Die Datenbank wird kontrolliert neu aufgebaut. Der Hash verhindert unbemerkte
-Änderungen am Rohdatensnapshot. Erstellungszeitpunkte der Dateien können variieren.
+| Bereich | Stand |
+|---|---|
+| Serving-Tabellen mit Vertrag und Prüfsummen | umgesetzt, getestet. Seit dem 8.12. prüft der Start auch Referenztabellen und Festlegungen, und ein Jahr ohne Feiertagsdaten bricht den Aufbau ab |
+| Feiertagsanteil und Tagesarten | umgesetzt. Feiertagstabelle noch nicht amtlich gegengeprüft, zwei Abweichungen bekannt (1. Mai im Aargau, Karfreitag in Graubünden) |
+| Kennzahl und Zeitfenster | umgesetzt, getestet |
+| Hypothesentest Feiertage | umgesetzt für 2024, mit drei Gegenrechnungen zur Robustheit |
+| Speichertest | umgesetzt mit synthetischen Zusatzjahren, auf einer Maschine |
+| Dashboard mit fünf Ansichten | umgesetzt. Am 8.12. Fehler behoben: Diagramme blieben nach einer geänderten Auswahl leer. Danach alle Ansichten mit mehrfachem Neuzeichnen im Browser geprüft (Linux, Chrome) |
+| Docker-Container | im Review auf einem Ersatz-Basisimage gebaut und gestartet, auf einem Rechner der Gruppe noch offen |
+| Start unter Windows und macOS | nicht geprüft |
+| Weitere echte Jahre von Swissgrid | geplant, Entscheidung nach dem Kolloquium |
+| Mehrjahresansicht im Dashboard | geplant (Abfrage A6 ist vorhanden) |
+| Prüfung und eigene Beiträge der Gruppenmitglieder | offen, siehe `AUFGABEN.md` und `KI_NUTZUNG.md` |
 
-## Ergebnisse
+## Abgabe des Zwischenstands
 
-Alle verbindlichen Werte stehen im ausgeführten Notebook und in `results/summary.json`.
-Die Jahresdaten enthalten 35'136 Intervalle und 366 Tage. Endverbrauch und
-Gesamtverbrauch werden ausdrücklich unterschieden. Die statistischen Tests sind
-explorativ und setzen zeitliche Modellannahmen voraus. Die Analyse beweist keine
-kausalen Effekte von Arbeit, Temperatur oder Preisen.
-
-## GitHub-Abgabe
-
-Abgabe Teil 1: **27.10.2026, 23:59 Uhr**. Dieses Paket enthält alle lokalen Dateien.
-Es wurde dadurch noch kein Repository erstellt und nichts in Moodle eingereicht.
-
-1. Gemeinsames Repository anlegen oder vorhandenes verwenden.
-2. Inhalt dieses Projektordners in die Repository-Wurzel übernehmen.
-3. Bei privatem Repository beide Prüfenden hinzufügen: **MariaPelli** und **vp-82**.
-4. Dateien committen, dann einen Abgabe-Branch erzeugen, z. B. `abgabe-teil1`.
-5. Direkten Branch-Link im [Abgabefeld Gruppe 8](https://moodle.zhaw.ch/mod/assign/view.php?id=2156707) hinterlegen.
-6. Diesen Branch nach Einreichung nicht verändern. Weiterarbeit für Teil 2 auf `main`
-   oder einem anderen Branch. Keine nachträgliche automatische Aktualisierung des Abgabe-Branches.
-
-Beispiel bei bereits verbundenem Repository:
+1. Neuen Branch vom Arbeitsstand anlegen, zum Beispiel `abgabe-teil2-zwischenstand`. Der Branch `abgabe-teil1` bleibt unverändert.
+2. Inhalt dieses Ordners committen und pushen. Die grösste Datei ist die Swissgrid-Rohdatei mit 24 MB und liegt unter der GitHub-Grenze von 100 MiB.
+3. Prüfen, dass **MariaPelli** und **vp-82** Zugriff auf das Repository haben.
+4. Den direkten Link zum Branch auf Moodle hinterlegen. Für Teil 2 war am 5. Dezember noch kein eigenes Abgabefeld sichtbar: bei der Abgabe nachsehen oder nachfragen. Die genauen Schritte stehen in `PRUEFANLEITUNG.md`, Teil 0.
 
 ```bash
+git switch -c abgabe-teil2-zwischenstand
 git add .
-git commit -m "Projektarbeit Teil 1: Stromverbrauch 2024"
-git switch -c abgabe-teil1
-git push -u origin abgabe-teil1
+git commit -m "Projektarbeit Teil 2: Zwischenstand"
+git push -u origin abgabe-teil2-zwischenstand
 ```
 
-Die Rohdatei ist im Paket enthalten. Es ist kein externer Rohdatenlink notwendig,
-solange alle Dateien vollständig ins Repository übernommen werden.
-Quellen und Rechte der Swissgrid-Daten bleiben bei der Quelle; dieses Projekt
-beansprucht keine eigene Lizenz an den Rohdaten. Quellnachweis: `docs/QUELLEN.md`.
-
-Vor der Einreichung müssen alle drei Gruppenmitglieder ihre Präsentationsteile
-und den Rechenweg fachlich nachvollziehen. Eine individuelle Beitragsverteilung
-wird nicht als bereits erbrachte Leistung erfunden. Siehe `docs/TEAM_LEITFADEN.md`.
+Datenquelle und Rechte: Die Rohdaten stammen von der Swissgrid AG, die Rechte bleiben bei der Quelle. Quellen: `docs/QUELLEN.md` und `docs/QUELLEN_TEIL2.md`.

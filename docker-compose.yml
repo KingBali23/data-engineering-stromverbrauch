@@ -1,0 +1,8 @@
+# Start:  docker compose up --build     danach http://localhost:5000
+services:
+  dashboard:
+    build: .
+    image: stromverbrauch-dashboard:teil2
+    ports:
+      - "5000:5000"
+    restart: unless-stopped

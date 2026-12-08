@@ -1,0 +1,22 @@
+{
+  "feiertage": {
+    "datei": "feiertage_ch_2024.csv",
+    "sha256": "d7113e87fc960404a83e78260776a432fd8d905f296d031cbe1c46d206caebaa",
+    "zeilen": 287,
+    "jahre": [
+      2024
+    ],
+    "quelle": "python-holidays",
+    "version": "0.110",
+    "url": "https://github.com/vacanza/holidays",
+    "hinweis": "Kategorien wie im Paket: public, optional, half_day, de_facto. Ausgewertet wird nur public. Stadt Zuerich ist nicht enthalten."
+  },
+  "bevoelkerung": {
+    "datei": "bevoelkerung_kantone_2023.csv",
+    "sha256": "a114b45ff1cbb17cab19ec5496c4e8a5ddb633b9650f6bdd0edf5ac59d6488a9",
+    "stichtag": "2023-12-31",
+    "summe": 8962258,
+    "quelle": "Bundesamt fuer Statistik (BFS), Medienmitteilung vom 22.08.2024, Tabelle T2",
+    "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/32174452/master"
+  }
+}

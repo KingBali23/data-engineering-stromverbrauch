@@ -1,0 +1,108 @@
+# Zusammenführung der drei Reviews vom 8. Dezember 2026
+
+Gruppe 8, Projektarbeit Teil 2 (Zwischenstand). Grundlage sind die drei Berichte in diesem Ordner:
+
+| Schwerpunkt | Mitglied | Modell | Datei |
+|---|---|---|---|
+| A Fachlichkeit und Statistik | Hebert Ordonez Rangel | ChatGPT | `REVIEW_Hebert_ChatGPT.md` |
+| B Technik, Speicher, Deployment | Kashif Ahmed | Claude | `REVIEW_Kashif_Claude.md` |
+| C Auftrag, Raster, Vortrag | Erik Rutzer | Gemini | `REVIEW_Erik_Gemini.md` |
+
+**So ist die Tabelle zu lesen.** Jeder Befund steht einmal, auch wenn ihn mehrere Reviews nennen. Die Spalte «Nachprüfung» sagt, was am Code und an den Daten nachgerechnet wurde. Die Spalte «Stand» sagt, was bereits geändert ist. Die Spalte «Vorschlag» ist ein Vorschlag von Claude. **Die Spalte «Entscheid der Gruppe» gehört euch.** Dort steht nur, was die Gruppe entschieden hat: übernommen, bis 13.1., oder verworfen mit Grund, dazu das Datum. Stand der Entscheide: 8.12.2026, alle 24 Befunde entschieden. Die Gruppe hat die Entscheide im Chat mitgeteilt, Claude hat sie eingetragen.
+
+Geändert wurde nur, was eindeutig falsch war: ein Fehler im Code, eine Zahl oder eine Aussage, die den eigenen Ergebnissen widerspricht. Alles, was eine Abwägung braucht, ist nur vorgeschlagen.
+
+**Die Kernzahlen sind unverändert.** Alle drei Reviews haben sie unabhängig bestätigt (366 Tage, 11 Zeitfenster, n = 8, −18,1 %, p = 0,0039, Speichertest). Nach den Änderungen sind alle bisherigen Werte in `teil2/results/auswertung.json` gleich geblieben. Neu ist dort nur der Abschnitt `robustheit`.
+
+## 1. Behoben und geprüft
+
+| Nr. | Befund | Quelle | Schwere | Nachprüfung | Stand | Vorschlag | Entscheid der Gruppe |
+|---|---|---|---|---|---|---|---|
+| 1 | Dashboard: Diagramme bleiben leer, sobald eine Auswahl geändert wird (Schwelle, Tag, Tagesart, Datum) | B-01 | kritisch | **Bestätigt.** In Chrome nachgestellt: nach dem zweiten Zeichnen 0 Diagrammelemente in allen vier Diagrammen, ohne Fehlermeldung | `app.js`: `Plotly.purge` vor dem Leeren, an vier Stellen. Danach 369, 6, 58 und 81 Elemente nach jedem Neuzeichnen. Bildschirmfotos neu erstellt | übernehmen. Bei A1 selbst prüfen: Schwelle verstellen, Diagramm muss bleiben | **Übernommen.** Gruppe, 8.12.2026 |
+| 2 | Aussage zu F3 widerspricht der eigenen Regel. Regel: p95 ≤ 100 ms für **jede** Abfrage. Ergebnis: `serving_tables_meet_slo: false`. Folie 10 titelte trotzdem «SQLite reicht» | A-6, B-02, C-2 | kritisch | **Bestätigt.** Referenzlauf: A3 p95 126 ms, 20 von 30 Messungen über 100 ms. Der Wert schwankt: Review B mass 91 und 94 ms, drei Nachmessungen am 8.12. ergaben 167 bis 181 ms | Wortlaut in README, Bericht (Kurzfassung, 5.3, 5.4), Stichworten, Folien 10, 12 und 14: «bis 10 Jahre alle sechs, bei 18 Jahren verfehlt das Stundenprofil das Ziel». Neue Rückfrage mit Antwort in den Stichworten | übernehmen. Die Abhilfe selbst ist Befund 12 | **Übernommen.** Gruppe, 8.12.2026 |
+| 3 | «Läuft lokal und im Container» ist nicht belegt. Dazu zwei Mängel im `Dockerfile`: Stoppen dauert 10 s, die Anwendung darf nach `/app` schreiben | A-7, B-03, C-2 | kritisch | **Aussage bestätigt:** kein Build auf einem Rechner der Gruppe. Review B hat gebaut und gestartet, aber auf einem Ersatz-Basisimage. Die zwei Mängel sind nicht selbst nachgemessen (kein Docker in der Arbeitsumgebung); Review B mass nach der Korrektur 0,5 statt 10 s und verweigertes Schreiben | Titel von Folie 11: «läuft lokal, der Container ist vorbereitet». README, Bericht Abschnitt 7 und 8, Stichworte und Anforderungsabgleich nennen den Stand genau. `Dockerfile`: `exec gunicorn`, `chown` gestrichen | übernehmen. Bei Aufgabe A3 auf dem offiziellen Image gegenprüfen, danach Titel und Fusszeile von Folie 11 anpassen | **Übernommen.** Gruppe, 8.12.2026 |
+| 6 | Hypothesentest: Annahmen und Wortlaut. Benachbarte Feiertage, Jahresrand, «vorab festgelegt» nicht belegbar | A-3, B 4.4, C Rückfrage 3 | wichtig | **Bestätigt, Zahlen gleich wie im Review A.** Ohne Neujahr, Weihnachten, Stephanstag: 5 Feiertage, −994 MW, −16,9 %, p = 1/32 = 0,031. Ostern und Weihnachten je als ein Wert: 6 Werte, p = 1/64. Beides zusammen: 4 Werte, p = 1/16 = 0,0625, also nicht mehr unter 0,05 | `analyse.py`: neuer Abschnitt `robustheit` mit Test. Bericht 4.2: Tabelle mit den Gegenrechnungen. Bericht Abschnitt 2: «vorab» ersetzt durch «in `config.py` festgelegt, nicht belegbar, keine Präregistrierung». Folie 7 und Stichworte ergänzt | übernehmen. Hebert sollte die drei Gegenrechnungen erklären können (A6) | **Übernommen.** Gruppe, 8.12.2026 |
+| 7 | «Feiertage verhalten sich wie Sonntage» war gegen die gemischte Tagesart gerechnet, die die Feiertage selbst enthält | A-4, C-8 | wichtig | **Bestätigt.** Gegen reine Sonntage: sieben von acht Feiertagen innerhalb ±4,7 %, Neujahr −14,0 %. Stundenprofil im Mittel des Betrags 3,21 % neben den Sonntagen, 2,77 % neben Sonn-/Feiertag, 14,47 % neben Werktag. Der Bericht nannte fälschlich 5,7 % «gegenüber den Sonntagen» | Bericht 4.3, Folie 8 und Stichworte: «ähnlich wie Sonntage» mit den richtigen Zahlen | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+| 8 | Jahresrand: Folie 7 nannte nur zwei Feiertage mit zwei Vergleichstagen. «Kalte Phase» ohne Temperaturbeleg. Kennzahl am Jahresrand empfindlich | A-5 | wichtig | **Bestätigt.** Drei Feiertage haben zwei Vergleichstage (Neujahr, Weihnachten, Stephanstag), der 1. August hat drei. Neujahr: −14,0 % bei ±28 Tagen, −9,4 % bei ±35. Fenster und Tage bei 10 %: ±21 ergibt 10 und 24 (3 Tage ohne Kennzahl), ±28 und ±35 je 11 und 29. Alle Werte der Tabelle aus Review A stimmen | Folie 7, Bericht 3.2 (Sensitivität) und Abschnitt 8, Stichworte. «Kalte Phase» ersetzt durch «Phase mit hohem Verbrauch, Ursache nicht geprüft» | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+| 10 | Ein Jahr ohne Feiertagsdaten wird ohne Meldung gebaut. Alle Tage bekommen den Feiertagsanteil 0 | B-04 | wichtig | **Bestätigt** am Code | `build_serving.py`: Aufbau bricht mit Hinweis ab. Nur der Speichertest darf es ausdrücklich erlauben. Test ergänzt | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+| 11 | Vertragsprüfung beim Start zu schwach: geänderte Feiertagstabelle oder Festlegung fällt nicht auf, leere Datei führt zum Absturz | B-05 | wichtig | **Bestätigt.** Die Prüfsummen standen im Vertrag, wurden aber nie verglichen | `build_serving.py` vergleicht Referenztabellen und Festlegungen. `app.py` fängt Datenbankfehler ab, `/health` meldet 503. Zwei Tests ergänzt | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+| 16 | Quellen: toter Verweis `README_TEIL2.md`, Fisher (1935) fehlt im Verzeichnis, «Kopfkommentare aller Dateien» stimmt nicht, Folie 15 unvollständig | C-5, B-11 | wichtig | **Teilweise bestätigt.** Nicht bestätigt: `config.py` nennt Nielsen (1993) bereits. `style.css` und `run_teil2.py` nutzen keine fremde Vorlage | `app.py` korrigiert. Fisher (1935) und Hunter (2007, matplotlib) im Quellenverzeichnis. Anforderungsabgleich präzisiert. Folie 15 verweist sichtbar auf die vollständige Liste | übernehmen. Fisher (1935) am Buch prüfen oder den Verweis in `statistik.py` auf Good (2005) beschränken | **Übernommen.** Gruppe, 8.12.2026 |
+| 19 | Ungenaue Angaben: «±2,6 %» und «±7,5 %», «28 Tests beim Bau des Containers», «ab etwa acht Jahren», «alle fünf direkten Abfragen», p95 nicht benannt | A-7, B-08, B-11, C-8 | klein | **Bestätigt.** 2,6 % ist der Median des Betrags. Der Bereich ist −7,5 bis +7,8 %. Im Container laufen nur die Tests von Teil 2. 8 Jahre sind 99,9 MiB, 9 Jahre 112,4 MiB. Mit einem zusätzlichen Index fielen A1 und A2 direkt auf p95 53 bis 102 ms | Überall korrigiert, auch die Kachel im Dashboard. Testzahl jetzt 35 (8 aus Teil 1, 27 für Teil 2) | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+| 20 | Text aus Dateien gelangt ungeprüft ins HTML. Antwort ohne JSON zeigt einen Parserfehler | B-09, B-11 | klein | **Bestätigt** am Code. Heute ohne Wirkung, weil die Daten aus eigenen Dateien stammen | `app.js`: Funktion `esc` an drei Stellen, verständliche Meldung bei Antwort ohne JSON | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+| 21 | Übertragbarkeit: keine `.gitattributes`, `py -3.12`, Port 5000 unter macOS | B-10 | klein | Nicht ausgeführt (kein Windows, kein macOS). Am Code nachvollzogen | `.gitattributes` neu, README: `py -3` und Hinweis zu Port 5001 | übernehmen. **Vor dem ersten Commit einspielen**, sonst ändern sich unter Windows die Prüfsummen der CSV-Dateien | **Übernommen.** Gruppe, 8.12.2026 |
+| 24 | Ungetestet: Zahlen aus `analyse.py`, Verhalten bei mehreren Jahren, Vertrag verletzt, Grundlagen des Speichertests | B 4.7, Anhang B | wichtig | Vorgeschlagene Tests ausgeführt. Zwei schlugen am alten Stand wie angekündigt fehl | `teil2/tests/test_review.py` mit 7 Tests: 5 aus Review B, dazu Robustheit und «Vertrag verletzt» | übernehmen | **Übernommen.** Gruppe, 8.12.2026 |
+
+## 2. Fehler im Text behoben, Entscheid in der Sache offen
+
+| Nr. | Befund | Quelle | Schwere | Nachprüfung | Stand | Vorschlag | Entscheid der Gruppe |
+|---|---|---|---|---|---|---|---|
+| 4 | Begründung für das Bevölkerungsgewicht war falsch: «Swissgrid enthält nur eine nationale Summe» | A-1 | kritisch | **Bestätigt.** Blatt `Zeitreihen0h15` enthält Verbrauch für 11 Kantone einzeln (AG, FR, GL, GR, LU, NE, SO, SG, TI, TG, VS) und 15 Kantone in 7 Gruppen, dazu «kantonsübergreifend» und «ausländische Gebiete» | Bericht 4.1 und Abschnitt 8, Stichworte und Notizen zu Folie 6 begründen jetzt richtig: einheitliches Gewicht für alle 26 Kantone | Text übernehmen. Zusätzlich bis 13.1.: Feiertagsanteil einmal mit den regionalen Verbrauchsreihen gewichten und vergleichen. Aufwand etwa zwei Stunden. Wer: Hebert | **Text übernommen.** Die Gegenrechnung mit den regionalen Verbrauchsreihen ist für das Kolloquium nicht nötig und folgt für die Schlussabgabe bis 13.1. Gruppe, 8.12.2026 |
+| 5 | Feiertagstabelle weicht von amtlichen Angaben ab: Aargau am 1. Mai mitgezählt, Graubünden am Karfreitag nicht, Aargau teils nur bezirksweise | A-2 | wichtig | **Aargau bestätigt** am Merkblatt des Kantons: der 1. Mai ist dort kein gesetzlicher Feiertag. **Graubünden nicht amtlich geprüft.** Nachgerechnet: 1. Mai 34,56 statt 42,67 %, Karfreitag 91,93 statt 89,64 %, ρ = −0,88 statt −0,87. Tagesarten, Kennzahl und Haupttest ändern sich nicht | Tabelle **nicht** geändert. Abweichungen stehen in `data/reference/README.md` und im Bericht 4.2. Folie 6 und Stichworte nennen «43 % laut Paket» | bis 13.1. korrigieren: kleine Korrekturtabelle neben der Paket-Tabelle, Auswertung neu rechnen, Abbildung 3 und ρ anpassen. Vorher Aufgabe A5 gegen die Liste des SECO. Wer: Hebert | **Vorschlag übernommen.** Korrektur der Tabelle bis 13.1., vorher Abgleich mit der Liste des SECO (A5, Hebert). Für die Zwischenabgabe bleiben die Werte «laut Paket» stehen. Gruppe, 8.12.2026 |
+| 13 | Gleichzeitige Zugriffe und der Weg über HTTP sind weder Anforderung noch gemessen | B-07 | wichtig | Nicht nachgemessen. Review B: bei vier gleichzeitigen Aufrufen über 18 Jahre 100 bis 140 ms über HTTP, Antwort von A1 2,2 MiB | Bericht 5.4 und Abschnitt 8 nennen die Lücke und die Zahl aus dem Review | bis 13.1.: Anforderung «wenige gleichzeitige Leser» mit einer Zahl versehen und einmal über HTTP messen. Wer: Kashif | **Text übernommen.** Die Messung über HTTP mit gleichzeitigen Zugriffen ist für das Kolloquium nicht nötig und folgt für die Schlussabgabe bis 13.1. Gruppe, 8.12.2026 |
+| 14 | Aussage «Swissgrid bietet keine Tages- oder Stundenauswertungen» steht auf Folie 4 ohne Vorbehalt | C-3 | wichtig | **Bestätigt.** Der Bericht hatte den Vorbehalt, die Folie nicht. Die Aussage selbst ist weiterhin nicht von der Gruppe geprüft | Fusszeile von Folie 4 ergänzt | heute Aufgabe A7 erledigen und den Vorbehalt danach streichen. Wer: Erik | **Fusszeile übernommen.** Aufgabe A7 (Swissgrid-Seite selbst prüfen) bleibt offen. Gruppe, 8.12.2026 |
+
+## 3. Nur vorgeschlagen, nichts geändert
+
+| Nr. | Befund | Quelle | Schwere | Nachprüfung | Vorschlag | Entscheid der Gruppe |
+|---|---|---|---|---|---|---|
+| 12 | Abhilfe für A3: Tagesart als Spalte in `serving_day_hour`, Index in Gruppierreihenfolge, Vertragsversion 1.1 | B-06 | wichtig | **Bestätigt.** Zwei Nachmessungen am 8.12. über 18 synthetische Jahre: heute Median 97 bis 138 ms, mit dem Vorschlag 19 bis 28 ms, gleiche Ergebnisse. Die Serving-Datenbank wächst von 5,75 auf 12,1 MiB (Review B: 13,6 MiB) | bis 13.1. umsetzen (Aufgabe C3), nach dem Kolloquium. Grund für «nicht heute»: Schema, Vertrag, Speichertest, Bericht und Folie 10 ändern sich zusammen, und der Speichertest muss neu laufen. Das Review C schlägt stattdessen eine Monatstabelle vor; die ist nicht gemessen. Der fertige Patch steht in Review B, Anhang A. Wer: Kashif | **Variante B: nach dem Kolloquium umsetzen, bis 13.1.** Für das Kolloquium genügt, dass das heutige Schema bis 10 Jahre reicht. Für die Schlussabgabe ändern wir die Stundentabelle, damit es auch bei 18 Jahren stabil bleibt, und messen neu. Gruppe, 8.12.2026 |
+| 15 | Vortrag: 15:00 Minuten ohne Puffer, Demo mit sechs Schritten in 1:45, Folien 2, 4, 5, 9 und 12 mit über 95 Wörtern und Schrift ab 11 pt | C-4 | wichtig | Schriftgrössen am Generator der Folien bestätigt (11 bis 13 pt in Fusszeilen, Kacheln und Tabellen). Wortzahlen nicht nachgezählt | vor dem Kolloquium: Ziel 13:30 bis 14:00 Minuten, Demo mit drei Klicks, die fünf Folien kürzen und Schrift auf mindestens 14 pt. Ersatztexte stehen in Review C, Abschnitt 4.5. Passt zu Aufgabe A8. Wer: alle, Leitung Erik | **Folien bleiben unverändert.** Die Präsentation passt für uns. Dauer und Demo prüfen wir bei den Proben (B2) und kürzen dann, falls nötig. Die Stichworte nutzen wir als Anregung und sprechen in eigenen Worten. Gruppe, 8.12.2026 |
+| 17 | Anwendungsfall: Die «ausgelöste Handlung» ist ein Klick im Dashboard, keine fachliche Entscheidung | C-6 | wichtig | **Bestätigt** am Wortlaut (Bericht Abschnitt 2) | vor dem Kolloquium in eigenen Worten neu fassen. Vorschlag aus Review C: Die Abteilung priorisiert wenige Zeitfenster nach GWh für eine Ursachenanalyse mit Wetter-, Preis- oder Prognosedaten. Wer: Erik | **Nach dem Kolloquium, bis 13.1.** Gruppe, 8.12.2026 |
+| 18 | F1 begründet eine Entscheidung schwächer als F2 und F3, weil ihr der Vergleich mit einer Alternative fehlt | C-7 | wichtig | Einschätzung, nicht nachrechenbar. Teil 1 enthält ein Ausreisser-Flag, das sich als Vergleich eignet | Formulierung vor dem Kolloquium schärfen. Vergleich mit dem Flag aus Teil 1 bis 13.1. Wer: Erik | **Nach dem Kolloquium, bis 13.1.** Gruppe, 8.12.2026 |
+| 22 | Kleinigkeiten: nur drei festgelegte Pakete, `serving.sqlite` ändert sich bei jedem Lauf, `ANALYZE` nur im Speichertest, synthetische Jahre verschieben die Wochentage, mittlere Abweichung eines Fensters ungewichtet, Dashboard zeigt Dezimalpunkt, Neuaufbau unter Windows bei offener Datei | B-08, B-10, B-11 | klein | Am Code bestätigt. 2024 ohne Wirkung auf eine Zahl | bis 13.1.: `pip freeze` ablegen und `built_at_utc` aus dem Vergleich nehmen. Den Rest verwerfen oder als bekannte Grenze führen. Für die Demo wissen: Das Dashboard schreibt «13.6 %», die Folien «13,6 %» | **Vorschlag angenommen:** bis 13.1. `pip freeze` ablegen, den Rest als bekannte Grenze führen. Gruppe, 8.12.2026 |
+
+## 4. Aufgaben, die nur die Gruppe erledigen kann
+
+| Nr. | Befund | Quelle | Schwere | Stand | Vorschlag | Entscheid der Gruppe |
+|---|---|---|---|---|---|---|
+| 9 | Eigenleistung ist nicht belegt: Tabelle in `KI_NUTZUNG.md` leer, Platzhalter auf Folie 16, alle Aufgaben «offen», kein Abgabe-Branch | C-1 | kritisch | `KI_NUTZUNG.md` und Folie 16 beschreiben jetzt die Review-Runde. Die Tabelle je Person und der Satz «Noch einzutragen» auf Folie 16 stehen bewusst noch da | **heute, vor der Abgabe:** A1 auf dem eigenen Rechner, Tabelle in `KI_NUTZUNG.md` ausfüllen, Folie 16 ergänzen, Status in `AUFGABEN.md` nachführen, Branch anlegen (A10, A11) | **In Arbeit.** Wir prüfen nach `PRUEFANLEITUNG.md` und tragen danach die eigenen Beiträge in `KI_NUTZUNG.md` und auf Folie 16 ein. Gruppe, 8.12.2026 |
+| 23 | Termin des Kolloquiums unklar (9.12. oder 16.12.), Abgabefeld auf Moodle unklar | C-9 | organisatorisch | Termin am 8.12. von der Gruppe geklärt | **sofort** bei den Dozierenden bestätigen lassen. Gilt der 9.12., rücken die Befunde 15 und 17 auf heute | **Geklärt: Kolloquium am 16.12.2026.** Das Abgabefeld auf Moodle prüfen wir bei der Abgabe. Gruppe, 8.12.2026 |
+
+## 5. Was an den Reviews nicht stimmt oder offen bleibt
+
+- **Review C, Befund 5:** `teil2/config.py` habe keine Quelle. Stimmt nicht, Nielsen (1993) steht beim Antwortzeit-Ziel.
+- **Review C, Rückfrage 4:** «gegen reine Sonntage innerhalb ±5,7 %». Richtig sind ±4,7 %. Die 5,7 % gelten gegenüber der gemischten Tagesart.
+- **Review A, Befund 3:** «Mit Ostern als ein Block p = 1/16». Das gilt für die Variante ohne Jahresrand. Mit allen acht Tagen und zwei Blöcken sind es sechs Werte und p = 1/64.
+- **Review A, Befund 2:** Der Karfreitag in Graubünden ist als «amtlich belegt» bezeichnet. Das wurde hier nicht an einer amtlichen Quelle geprüft.
+- **Review B, B-02:** Vorschlag «91 bis 126 ms» für die Kachel auf Folie 10. Die Nachmessungen ergaben bis 181 ms, die Spanne hängt stark vom Rechner ab. Kashif sollte bei A4 den eigenen Wert einsetzen.
+- **Review B und C zur Abhilfe für A3:** zwei verschiedene Vorschläge (Index gegenüber Monatstabelle). Gemessen ist nur der Index.
+- **Nicht nachgeprüft:** Docker-Build und alle Messungen im Container, Antwortzeiten über HTTP, Verhalten unter Windows und macOS, Wortzahlen der Folien, Seitenzahlen der Kursfolien.
+
+## 6. Nachrechnen
+
+```bash
+python reviews/nachrechnung/nachrechnen.py            # Befunde 5 bis 8, liest nur
+python reviews/nachrechnung/stundenprofil_messen.py   # Befunde 2, 12 und 19, rund 30 Sekunden, temporärer Ordner
+python reviews/nachrechnung/dashboard_neuzeichnen.py  # Befund 1, braucht das laufende Dashboard und playwright
+python reviews/nachrechnung/handprobe.py 2024-04-21  # listet die Tage für das eigene Nachrechnen (PRUEFANLEITUNG.md, Teil 2)
+python -m unittest discover -s teil2/tests -t . -v    # 27 Tests, darin die Gegenrechnungen zu Befund 6 bis 8
+```
+
+Ausgeführt am 8. Dezember 2026 unter Linux, Python 3.13.18, SQLite 3.53.1: 27 und 8 Tests bestanden, `run_teil2.py` ohne Änderung der bisherigen Ergebnisse, alle fünf Ansichten des Dashboards mit mehrfachem Neuzeichnen in Chrome geprüft, Folien neu erzeugt und Seite für Seite angesehen.
+
+## 7. Geänderte Dateien gegenüber dem Stand vom 5. Dezember
+
+**Neu:** `.gitattributes`, `PRUEFANLEITUNG.md`, `teil2/tests/test_review.py`, `reviews/ZUSAMMENFUEHRUNG.md`, die drei Review-Berichte, `reviews/nachrechnung/` (vier Skripte).
+
+**Code:** `teil2/web/static/app.js`, `teil2/build_serving.py`, `teil2/app.py`, `teil2/analyse.py`, `teil2/benchmark_speicher.py`, `teil2/abbildungen.py` (nur Kommentar), `Dockerfile`.
+
+**Ergebnisse:** `teil2/results/auswertung.json` (neuer Abschnitt `robustheit`), `teil2/data/serving.sqlite` (neu gebaut, gleicher Inhalt).
+
+**Texte und Folien:** `README.md`, `AUFGABEN.md`, `KI_NUTZUNG.md`, `REVIEW_README.md`, `docs/PROJEKTBERICHT_TEIL2.md`, `docs/QUELLEN_TEIL2.md`, `docs/ANFORDERUNGSABGLEICH_TEIL2.md`, `docs/DATENWOERTERBUCH.md`, `data/reference/README.md`, `reviews/README.md`, `presentation/STICHWORTE_TEIL2.md`, `presentation/Stromverbrauch_Teil2_Zwischenstand.pptx` und `.pdf` (Folien 3 bis 8, 10 bis 12, 14 bis 16), zwei Bildschirmfotos unter `presentation/abbildungen/`.
+
+Unverändert: Teil 1, Rohdaten, `electricity.sqlite`, Referenztabellen, Abbildungen, Ergebnisse des Speichertests.
+
+## 8. Abschlussprüfung des fertigen Pakets (8. Dezember 2026)
+
+Auf Wunsch der Gruppe haben drei weitere, voneinander unabhängige Claude-Agenten das fertige ZIP geprüft. Jeder begann ohne Kenntnis der bisherigen Arbeit, arbeitete in einer eigenen Kopie und durfte nichts ändern.
+
+| Agent | Geprüft | Ergebnis |
+|---|---|---|
+| Technik | Entpacken, Prüfanleitung Teil 1 wörtlich, 27 und 8 Tests, Tests ohne Flask, alle neun Schnittstellen mit rund 35 ungültigen Eingaben, Vertragsprüfung mit Windows-Zeilenenden, Build-Schritt des Dockerfiles ohne Docker nachgestellt | alles bestanden, Ergebnisdateien nach Neulauf byteidentisch. Zwei ungenaue Sätze in der Prüfanleitung |
+| Dashboard | Die elf Prüfpunkte der Anleitung in Chrome mit echten Bedienschritten, drei Zusatzfälle, vier Handproben selbst nachgerechnet | alle elf erfüllt, Handproben stimmen. Nach einer ungültigen Eingabe blieben alte Zahlen neben der Fehlermeldung stehen |
+| Konsistenz | Rund 400 Zahlenstellen in Texten, Folien und Notizen gegen die Ergebnisdateien, Widersprüche zwischen Dokumenten, 95 Dateiverweise, PPTX gegen PDF | alle Ergebniszahlen stimmen. Zehn veraltete oder widersprüchliche Textstellen |
+
+Daraufhin korrigiert: die genannten Textstellen in Bericht, README, Aufgabenliste, Anforderungsabgleich, Stichworten, Prüfanleitung und in den Notizen der Folien 10 und 14 (der sichtbare Folieninhalt ist unverändert). Im Dashboard wird der Inhalt jetzt abgeblendet, solange eine Fehlermeldung steht. **Ein eigener Fehler aus der Nachmessung ist richtiggestellt:** Die Serving-Datenbank wüchse mit der Abhilfe aus Befund 12 auf rund 12 bis 14 MiB, nicht auf 17,7 MiB. Die erste Messung hatte die alte Stundentabelle doppelt gezählt.
+
+Bewusst nicht geändert: grosszügig angenommene Datumsformate in der Schnittstelle (`20240101`), Abfragen laufen auch bei gemeldetem Status «veraltet» weiter, schmale Fenster brauchen in der Tabelle der Zeitfenster seitliches Scrollen. Weiterhin ungeprüft: echter Docker-Build, Windows und macOS, Speichertest auf einem Rechner der Gruppe.
+

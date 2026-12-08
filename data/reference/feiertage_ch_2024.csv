@@ -1,0 +1,288 @@
+date,canton,name,category
+2024-01-01,AG,Neujahrstag,public
+2024-01-01,AI,Neujahrstag,public
+2024-01-01,AR,Neujahrstag,public
+2024-01-01,BE,Neujahrstag,public
+2024-01-01,BL,Neujahrstag,public
+2024-01-01,BS,Neujahrstag,public
+2024-01-01,FR,Neujahrstag,public
+2024-01-01,GE,Neujahrstag,public
+2024-01-01,GL,Neujahrstag,public
+2024-01-01,GR,Neujahrstag,public
+2024-01-01,JU,Neujahrstag,public
+2024-01-01,LU,Neujahrstag,public
+2024-01-01,NE,Neujahrstag,public
+2024-01-01,NW,Neujahrstag,public
+2024-01-01,OW,Neujahrstag,public
+2024-01-01,SG,Neujahrstag,public
+2024-01-01,SH,Neujahrstag,public
+2024-01-01,SO,Neujahrstag,public
+2024-01-01,SZ,Neujahrstag,public
+2024-01-01,TG,Neujahrstag,public
+2024-01-01,TI,Neujahrstag,public
+2024-01-01,UR,Neujahrstag,public
+2024-01-01,VD,Neujahrstag,public
+2024-01-01,VS,Neujahrstag,public
+2024-01-01,ZG,Neujahrstag,public
+2024-01-01,ZH,Neujahrstag,public
+2024-01-02,AG,Berchtoldstag,public
+2024-01-02,BE,Berchtoldstag,public
+2024-01-02,FR,Berchtoldstag,optional
+2024-01-02,GL,Berchtoldstag,optional
+2024-01-02,JU,Berchtoldstag,public
+2024-01-02,LU,Berchtoldstag,public
+2024-01-02,NW,Berchtoldstag,optional
+2024-01-02,OW,Berchtoldstag,optional
+2024-01-02,SG,Berchtoldstag,optional
+2024-01-02,SH,Berchtoldstag,optional
+2024-01-02,SO,Berchtoldstag,optional
+2024-01-02,TG,Berchtoldstag,public
+2024-01-02,VD,Berchtoldstag,public
+2024-01-02,VS,Berchtoldstag,optional
+2024-01-02,ZG,Berchtoldstag,optional
+2024-01-06,SZ,Heilige Drei Könige,public
+2024-01-06,TI,Heilige Drei Könige,public
+2024-01-06,UR,Heilige Drei Könige,public
+2024-03-01,NE,Jahrestag der Ausrufung der Republik,public
+2024-03-19,NW,Josefstag,public
+2024-03-19,SZ,Josefstag,public
+2024-03-19,TI,Josefstag,public
+2024-03-19,UR,Josefstag,public
+2024-03-19,VS,Josefstag,public
+2024-03-29,AG,Karfreitag,public
+2024-03-29,AI,Karfreitag,public
+2024-03-29,AR,Karfreitag,public
+2024-03-29,BE,Karfreitag,public
+2024-03-29,BL,Karfreitag,public
+2024-03-29,BS,Karfreitag,public
+2024-03-29,FR,Karfreitag,public
+2024-03-29,GE,Karfreitag,public
+2024-03-29,GL,Karfreitag,public
+2024-03-29,GR,Karfreitag,optional
+2024-03-29,JU,Karfreitag,public
+2024-03-29,LU,Karfreitag,public
+2024-03-29,NE,Karfreitag,public
+2024-03-29,NW,Karfreitag,public
+2024-03-29,OW,Karfreitag,public
+2024-03-29,SG,Karfreitag,public
+2024-03-29,SH,Karfreitag,public
+2024-03-29,SO,Karfreitag,public
+2024-03-29,SZ,Karfreitag,public
+2024-03-29,TG,Karfreitag,public
+2024-03-29,UR,Karfreitag,public
+2024-03-29,VD,Karfreitag,public
+2024-03-29,ZG,Karfreitag,public
+2024-03-29,ZH,Karfreitag,public
+2024-03-31,ZH,Ostersonntag,de_facto
+2024-04-01,AG,Ostermontag,public
+2024-04-01,AI,Ostermontag,public
+2024-04-01,AR,Ostermontag,public
+2024-04-01,BE,Ostermontag,public
+2024-04-01,BL,Ostermontag,public
+2024-04-01,BS,Ostermontag,public
+2024-04-01,FR,Ostermontag,optional
+2024-04-01,GE,Ostermontag,public
+2024-04-01,GL,Ostermontag,public
+2024-04-01,GR,Ostermontag,public
+2024-04-01,JU,Ostermontag,public
+2024-04-01,LU,Ostermontag,public
+2024-04-01,NW,Ostermontag,optional
+2024-04-01,OW,Ostermontag,optional
+2024-04-01,SG,Ostermontag,public
+2024-04-01,SH,Ostermontag,public
+2024-04-01,SZ,Ostermontag,public
+2024-04-01,TG,Ostermontag,public
+2024-04-01,TI,Ostermontag,public
+2024-04-01,UR,Ostermontag,public
+2024-04-01,VD,Ostermontag,public
+2024-04-01,VS,Ostermontag,optional
+2024-04-01,ZG,Ostermontag,optional
+2024-04-01,ZH,Ostermontag,public
+2024-04-04,GL,Näfelser Fahrt,public
+2024-05-01,AG,Tag der Arbeit,public
+2024-05-01,BL,Tag der Arbeit,public
+2024-05-01,BS,Tag der Arbeit,public
+2024-05-01,JU,Tag der Arbeit,public
+2024-05-01,NE,Tag der Arbeit,public
+2024-05-01,SH,Tag der Arbeit,public
+2024-05-01,SO,Tag der Arbeit,half_day
+2024-05-01,TG,Tag der Arbeit,public
+2024-05-01,TI,Tag der Arbeit,public
+2024-05-01,ZH,Tag der Arbeit,public
+2024-05-09,AG,Auffahrt,public
+2024-05-09,AI,Auffahrt,public
+2024-05-09,AR,Auffahrt,public
+2024-05-09,BE,Auffahrt,public
+2024-05-09,BL,Auffahrt,public
+2024-05-09,BS,Auffahrt,public
+2024-05-09,FR,Auffahrt,public
+2024-05-09,GE,Auffahrt,public
+2024-05-09,GL,Auffahrt,public
+2024-05-09,GR,Auffahrt,public
+2024-05-09,JU,Auffahrt,public
+2024-05-09,LU,Auffahrt,public
+2024-05-09,NE,Auffahrt,public
+2024-05-09,NW,Auffahrt,public
+2024-05-09,OW,Auffahrt,public
+2024-05-09,SG,Auffahrt,public
+2024-05-09,SH,Auffahrt,public
+2024-05-09,SO,Auffahrt,public
+2024-05-09,SZ,Auffahrt,public
+2024-05-09,TG,Auffahrt,public
+2024-05-09,TI,Auffahrt,public
+2024-05-09,UR,Auffahrt,public
+2024-05-09,VD,Auffahrt,public
+2024-05-09,VS,Auffahrt,public
+2024-05-09,ZG,Auffahrt,public
+2024-05-09,ZH,Auffahrt,public
+2024-05-19,ZH,Pfingstsonntag,de_facto
+2024-05-20,AG,Pfingstmontag,public
+2024-05-20,AI,Pfingstmontag,public
+2024-05-20,AR,Pfingstmontag,public
+2024-05-20,BE,Pfingstmontag,public
+2024-05-20,BL,Pfingstmontag,public
+2024-05-20,BS,Pfingstmontag,public
+2024-05-20,FR,Pfingstmontag,optional
+2024-05-20,GE,Pfingstmontag,public
+2024-05-20,GL,Pfingstmontag,public
+2024-05-20,GR,Pfingstmontag,public
+2024-05-20,JU,Pfingstmontag,public
+2024-05-20,LU,Pfingstmontag,public
+2024-05-20,NW,Pfingstmontag,optional
+2024-05-20,OW,Pfingstmontag,optional
+2024-05-20,SG,Pfingstmontag,public
+2024-05-20,SH,Pfingstmontag,public
+2024-05-20,SZ,Pfingstmontag,public
+2024-05-20,TG,Pfingstmontag,public
+2024-05-20,TI,Pfingstmontag,public
+2024-05-20,UR,Pfingstmontag,public
+2024-05-20,VD,Pfingstmontag,public
+2024-05-20,VS,Pfingstmontag,optional
+2024-05-20,ZG,Pfingstmontag,optional
+2024-05-20,ZH,Pfingstmontag,public
+2024-05-30,AG,Fronleichnam,public
+2024-05-30,AI,Fronleichnam,public
+2024-05-30,JU,Fronleichnam,public
+2024-05-30,LU,Fronleichnam,public
+2024-05-30,NE,Fronleichnam,public
+2024-05-30,NW,Fronleichnam,public
+2024-05-30,OW,Fronleichnam,public
+2024-05-30,SZ,Fronleichnam,public
+2024-05-30,TI,Fronleichnam,public
+2024-05-30,UR,Fronleichnam,public
+2024-05-30,VS,Fronleichnam,public
+2024-05-30,ZG,Fronleichnam,public
+2024-06-23,JU,Fest der Unabhängigkeit,public
+2024-06-29,TI,Peter und Paul,public
+2024-08-01,AG,Nationalfeiertag,public
+2024-08-01,AI,Nationalfeiertag,public
+2024-08-01,AR,Nationalfeiertag,public
+2024-08-01,BE,Nationalfeiertag,public
+2024-08-01,BL,Nationalfeiertag,public
+2024-08-01,BS,Nationalfeiertag,public
+2024-08-01,FR,Nationalfeiertag,public
+2024-08-01,GE,Nationalfeiertag,public
+2024-08-01,GL,Nationalfeiertag,public
+2024-08-01,GR,Nationalfeiertag,public
+2024-08-01,JU,Nationalfeiertag,public
+2024-08-01,LU,Nationalfeiertag,public
+2024-08-01,NE,Nationalfeiertag,public
+2024-08-01,NW,Nationalfeiertag,public
+2024-08-01,OW,Nationalfeiertag,public
+2024-08-01,SG,Nationalfeiertag,public
+2024-08-01,SH,Nationalfeiertag,public
+2024-08-01,SO,Nationalfeiertag,public
+2024-08-01,SZ,Nationalfeiertag,public
+2024-08-01,TG,Nationalfeiertag,public
+2024-08-01,TI,Nationalfeiertag,public
+2024-08-01,UR,Nationalfeiertag,public
+2024-08-01,VD,Nationalfeiertag,public
+2024-08-01,VS,Nationalfeiertag,public
+2024-08-01,ZG,Nationalfeiertag,public
+2024-08-01,ZH,Nationalfeiertag,public
+2024-08-15,AG,Mariä Himmelfahrt,public
+2024-08-15,AI,Mariä Himmelfahrt,public
+2024-08-15,JU,Mariä Himmelfahrt,public
+2024-08-15,LU,Mariä Himmelfahrt,public
+2024-08-15,NW,Mariä Himmelfahrt,public
+2024-08-15,OW,Mariä Himmelfahrt,public
+2024-08-15,SZ,Mariä Himmelfahrt,public
+2024-08-15,TI,Mariä Himmelfahrt,public
+2024-08-15,UR,Mariä Himmelfahrt,public
+2024-08-15,VS,Mariä Himmelfahrt,public
+2024-08-15,ZG,Mariä Himmelfahrt,public
+2024-09-05,GE,Genfer Bettag,public
+2024-09-15,ZH,Eidgenössischer Bettag,de_facto
+2024-09-16,VD,Bettagsmontag,public
+2024-09-25,OW,Bruder Klaus,public
+2024-11-01,AG,Allerheiligen,public
+2024-11-01,AI,Allerheiligen,public
+2024-11-01,GL,Allerheiligen,public
+2024-11-01,JU,Allerheiligen,public
+2024-11-01,LU,Allerheiligen,public
+2024-11-01,NW,Allerheiligen,public
+2024-11-01,OW,Allerheiligen,public
+2024-11-01,SG,Allerheiligen,public
+2024-11-01,SZ,Allerheiligen,public
+2024-11-01,TI,Allerheiligen,public
+2024-11-01,UR,Allerheiligen,public
+2024-11-01,VS,Allerheiligen,public
+2024-11-01,ZG,Allerheiligen,public
+2024-12-08,AG,Mariä Empfängnis,public
+2024-12-08,AI,Mariä Empfängnis,public
+2024-12-08,LU,Mariä Empfängnis,public
+2024-12-08,NW,Mariä Empfängnis,public
+2024-12-08,OW,Mariä Empfängnis,public
+2024-12-08,SZ,Mariä Empfängnis,public
+2024-12-08,TI,Mariä Empfängnis,public
+2024-12-08,UR,Mariä Empfängnis,public
+2024-12-08,VS,Mariä Empfängnis,public
+2024-12-08,ZG,Mariä Empfängnis,public
+2024-12-25,AG,Weihnachten,public
+2024-12-25,AI,Weihnachten,public
+2024-12-25,AR,Weihnachten,public
+2024-12-25,BE,Weihnachten,public
+2024-12-25,BL,Weihnachten,public
+2024-12-25,BS,Weihnachten,public
+2024-12-25,FR,Weihnachten,public
+2024-12-25,GE,Weihnachten,public
+2024-12-25,GL,Weihnachten,public
+2024-12-25,GR,Weihnachten,public
+2024-12-25,JU,Weihnachten,public
+2024-12-25,LU,Weihnachten,public
+2024-12-25,NE,Weihnachten,public
+2024-12-25,NW,Weihnachten,public
+2024-12-25,OW,Weihnachten,public
+2024-12-25,SG,Weihnachten,public
+2024-12-25,SH,Weihnachten,public
+2024-12-25,SO,Weihnachten,public
+2024-12-25,SZ,Weihnachten,public
+2024-12-25,TG,Weihnachten,public
+2024-12-25,TI,Weihnachten,public
+2024-12-25,UR,Weihnachten,public
+2024-12-25,VD,Weihnachten,public
+2024-12-25,VS,Weihnachten,public
+2024-12-25,ZG,Weihnachten,public
+2024-12-25,ZH,Weihnachten,public
+2024-12-26,AG,Stephanstag,public
+2024-12-26,AI,Stephanstag,public
+2024-12-26,AR,Stephanstag,public
+2024-12-26,BE,Stephanstag,public
+2024-12-26,BL,Stephanstag,public
+2024-12-26,BS,Stephanstag,public
+2024-12-26,FR,Stephanstag,optional
+2024-12-26,GL,Stephanstag,public
+2024-12-26,GR,Stephanstag,public
+2024-12-26,LU,Stephanstag,public
+2024-12-26,NW,Stephanstag,optional
+2024-12-26,OW,Stephanstag,optional
+2024-12-26,SG,Stephanstag,public
+2024-12-26,SH,Stephanstag,public
+2024-12-26,SZ,Stephanstag,public
+2024-12-26,TG,Stephanstag,public
+2024-12-26,TI,Stephanstag,public
+2024-12-26,UR,Stephanstag,public
+2024-12-26,VS,Stephanstag,optional
+2024-12-26,ZG,Stephanstag,optional
+2024-12-26,ZH,Stephanstag,public
+2024-12-31,GE,Wiederherstellung der Republik,public

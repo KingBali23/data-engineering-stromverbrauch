@@ -1,0 +1,11 @@
+# Feste Zeilenenden: Pruefsummen der Referenztabellen und Ergebnisdateien muessen unter
+# Windows, macOS und Linux gleich sein (Review B-10). Ohne diese Datei wandelt Git fuer
+# Windows LF in CRLF um, und die Vertragspruefung meldet die Serving-Datenbank als veraltet.
+*.csv text eol=lf
+*.json text eol=lf
+*.sql text eol=lf
+*.sqlite binary
+*.xlsx binary
+*.pptx binary
+*.pdf binary
+*.png binary

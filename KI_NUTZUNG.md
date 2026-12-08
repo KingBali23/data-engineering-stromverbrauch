@@ -29,3 +29,63 @@ sowie das Fehlen zusätzlicher Kleinklassenvorgaben. Individuelle fachliche Beit
 Änderungen und die eigene Prüfung sind von den betreffenden Personen wahrheitsgetreu
 zu dokumentieren. Dieses Dokument enthält keine Eigenständigkeitserklärung, nach
 der die Arbeit ohne KI-Unterstützung entstanden wäre.
+
+---
+
+# Teil 2 (Zwischenstand vom 5. Dezember 2026)
+
+## Verwendete Hilfsmittel
+
+- OpenAI ChatGPT, Arbeitssitzung vom 29. November 2026: erste Grundlage für Teil 2 (Auswertungsfunktionen, Laufzeitvergleich View gegen gespeicherte Tageswerte, Übergabedokument). Diese Grundlage ist im vorliegenden Stand aufgegangen und nicht mehr als eigener Code enthalten.
+- Anthropic Claude, Arbeitssitzung vom 5. Dezember 2026.
+
+## Umfang der Sitzung vom 5. Dezember 2026
+
+Claude erhielt die Abgabe von Teil 1, die Grundlage vom 29. November, die Kursunterlagen, die Moodle-Ankündigung vom 24. November und das schriftliche Feedback vom 4. Dezember. Auf dieser Basis erstellte Claude:
+
+- die Ausrichtung der Forschungsfragen F1 bis F3 an den drei Feedback-Fragen,
+- den gesamten Code unter `teil2/` (Referenzdaten, Kennzahl, Aufbau der Serving-Tabellen, Abfragen, Statistik, Auswertung, Speichertest, Abbildungen, Web-Anwendung, Tests), `run_teil2.py`, `Dockerfile` und `docker-compose.yml`,
+- die Referenztabellen unter `data/reference/` (Feiertage aus python-holidays, Bevölkerungszahlen aus der BFS-Medienmitteilung übertragen),
+- die Texte `README.md`, `docs/PROJEKTBERICHT_TEIL2.md`, `docs/QUELLEN_TEIL2.md`, `AUFGABEN.md`, `REVIEW_README.md`, die Ergänzung des Datenwörterbuchs und dieses Dokuments,
+- die Folien `presentation/Stromverbrauch_Teil2_Zwischenstand.pptx` samt Stichworten.
+
+Die Ergebnisse in `teil2/results/` entstanden durch Ausführung dieses Codes in der Arbeitsumgebung von Claude (Linux, Python 3.13.18). Claude ist keine Quelle für empirische Befunde.
+
+## Was geprüft wurde und was nicht
+
+In der Sitzung ausgeführt: 28 automatische Tests, Aufbau der Serving-Tabellen, Auswertung, Speichertest, Start der Anwendung mit Flask und mit gunicorn, Sichtprüfung aller fünf Ansichten in einem Browser ohne Bedienoberfläche.
+
+Nicht ausgeführt: Docker-Build und Start des Containers, Start unter Windows oder macOS, erneuter Lauf der Pipeline von Teil 1 (`run_all.py`) und des Notebooks, Abgleich der Feiertagstabelle mit einer amtlichen Liste.
+
+## Review-Runde vom 8. Dezember 2026
+
+Nach `REVIEW_README.md` entstanden drei Reviews mit drei Modellen. Die Berichte liegen unverändert unter `reviews/`.
+
+| Schwerpunkt | Mitglied | Modell | Selbst ausgeführt laut Bericht |
+|---|---|---|---|
+| A Fachlichkeit und Statistik | Hebert Ordonez Rangel | ChatGPT (OpenAI) | Tests ohne Flask, Tests von Teil 1, `run_teil2.py`, eigene Nachrechnungen |
+| B Technik, Speicher, Deployment | Kashif Ahmed | Claude (Anthropic, Fable 5.2) | alle Tests, Speichertest zweimal, Dashboard in Chrome, Docker-Build auf einem Ersatz-Basisimage |
+| C Auftrag, Raster, Vortrag | Erik Rutzer | Gemini (Google) | Tests ohne Flask, Tests von Teil 1, `run_teil2.py`, Auswertung der Folien mit python-pptx |
+
+Das Review zu Schwerpunkt B stammt aus derselben Modellfamilie wie der Ersteller des Zwischenstands. Blinde Flecken können sich decken.
+
+Danach führte Claude (Anthropic, Fable 5.2) in derselben Sitzung, in der der Zwischenstand entstand, die Befunde zusammen (`reviews/ZUSAMMENFUEHRUNG.md`):
+
+- **Nachgerechnet:** jeder Befund mit Zahl oder Verhalten, an Code und Daten. Skripte: `reviews/nachrechnung/`. Die Aussage zum 1. Mai im Aargau wurde am Merkblatt des Kantons geprüft, die Aussage zum Karfreitag in Graubünden nicht.
+- **Geändert (eindeutige Fehler):** `teil2/web/static/app.js` (Diagramme blieben nach geänderter Auswahl leer; Maskierung von Text im HTML; Fehlermeldung ohne JSON), `teil2/build_serving.py` und `teil2/app.py` (Jahr ohne Feiertagsdaten bricht ab; Vertragsprüfung umfasst Referenztabellen und Festlegungen; leere Datei wird gemeldet), `Dockerfile` (`exec`, kein Schreibrecht auf `/app`), `.gitattributes`, sowie falsche oder zu starke Aussagen in README, Bericht, Stichworten und Folien.
+- **Ergänzt:** `teil2/analyse.py` (`robustheit`: Test ohne Jahresrand und mit Blöcken, Vergleich mit reinen Sonntagen, Breite des Vergleichsfensters), `teil2/tests/test_review.py` (7 Tests, 5 davon nach dem Vorschlag aus Review B).
+- **Nicht geändert, nur vorgeschlagen:** alle Punkte, die eine Abwägung der Gruppe brauchen. Die Gruppe hat am 8.12. alle 24 Befunde entschieden und die Entscheide im Chat mitgeteilt; Claude hat sie in die Spalte «Entscheid der Gruppe» eingetragen.
+
+Auf Wunsch der Gruppe prüften am 8.12. zusätzlich drei unabhängige Claude-Agenten das fertige Paket (Technik, Dashboard, Übereinstimmung von Zahlen und Texten). Ihre Ergebnisse und die daraus folgenden Korrekturen stehen in `reviews/ZUSAMMENFUEHRUNG.md`, Abschnitt 8.
+
+In dieser Sitzung ausgeführt: 35 Tests, `run_teil2.py` (alte Ergebnisse unverändert, neuer Abschnitt `robustheit`), alle fünf Ansichten des Dashboards mit mehrfachem Neuzeichnen in Chrome ohne Bedienoberfläche, Nachmessung des Stundenprofils über 18 synthetische Jahre. Nicht ausgeführt: Docker-Build, Start unter Windows oder macOS, erneuter Lauf des ganzen Speichertests.
+
+## Verantwortung der Gruppe
+
+Über die Review-Runde hinaus wird in diesem Dokument keine fachliche Prüfung durch Erik Rutzer, Kashif Ahmed oder Hebert Ordonez Rangel behauptet. Was jede Person an ihrem Review selbst nachvollzogen hat, trägt sie unten ein. Die geplanten Prüfungen stehen in `AUFGABEN.md`. Vor der Schlussabgabe ergänzt jedes Mitglied hier wahrheitsgemäss, was es selbst ausgeführt, geprüft, geändert und entschieden hat. Dazu gehören auch Reviews mit weiteren KI-Modellen nach `REVIEW_README.md`: Modell, Datum, übernommene und verworfene Befunde.
+
+| Mitglied | Selbst ausgeführt und geprüft | Eigene Änderungen und Entscheidungen | Weitere KI-Nutzung |
+|---|---|---|---|
+| Erik Rutzer | | | |
+| Kashif Ahmed | | | |
+| Hebert Ordonez Rangel | | | |

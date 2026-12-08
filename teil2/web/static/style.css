@@ -1,0 +1,60 @@
+/* Oberflaeche des Dashboards. Farben als Rollen, damit hell und dunkel an einer Stelle wechseln. */
+:root {
+  color-scheme: light;
+  --flaeche: #ffffff; --flaeche-2: #f5f6f8; --linie: #dfe2e7;
+  --text: #191919; --text-2: #5f6368;
+  --werktag: #257de0; --samstag: #f47230; --sonntag: #00b894;
+  --unter: #1b64be; --ueber: #dc3c3d; --neutral: #c4c8ce; --erwartung: #7a7f87;
+  --akzent: #0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --flaeche: #191919; --flaeche-2: #242424; --linie: #3a3a3a;
+    --text: #efefef; --text-2: #a8a8a8;
+    --werktag: #338ced; --samstag: #e76624; --sonntag: #00a888;
+    --unter: #519ced; --ueber: #eb6263; --neutral: #4a4a4a; --erwartung: #9c9c9c;
+    --akzent: #9dc8f7;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--flaeche); color: var(--text); }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding: 18px 28px 10px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 22px 0 6px; }
+.sub { margin: 2px 0 0; color: var(--text-2); font-size: 13px; }
+.stand { font-size: 12px; color: var(--text-2); text-align: right; }
+.stand b { color: var(--text); font-weight: 600; }
+nav { display: flex; gap: 2px; padding: 0 28px; border-bottom: 1px solid var(--linie); flex-wrap: wrap; }
+nav button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; color: var(--text-2); cursor: pointer; }
+nav button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--akzent); font-weight: 600; }
+nav button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--werktag); outline-offset: 2px; }
+main { padding: 6px 28px 24px; max-width: 1280px; }
+.filter { display: flex; gap: 18px; align-items: flex-end; flex-wrap: wrap; padding: 14px 0 4px; }
+.filter label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-2); }
+.filter fieldset { border: 1px solid var(--linie); border-radius: 8px; display: flex; gap: 12px; padding: 6px 12px 10px; margin: 0; }
+.filter legend { font-size: 12px; color: var(--text-2); padding: 0 4px; }
+input[type="date"], select { font: inherit; padding: 6px 8px; border: 1px solid var(--linie); border-radius: 6px; background: var(--flaeche); color: var(--text); }
+input[type="range"] { width: 180px; vertical-align: middle; }
+output { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; }
+.lesehilfe { color: var(--text-2); font-size: 13px; max-width: 900px; margin: 8px 0; }
+.kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+.kachel { background: var(--flaeche-2); border-radius: 10px; padding: 12px 14px; }
+.kachel .name { font-size: 12px; color: var(--text-2); }
+.kachel .wert { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.kachel .zusatz { font-size: 12px; color: var(--text-2); }
+.chart { width: 100%; height: 360px; }
+.tabelle { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--linie); white-space: nowrap; }
+th { color: var(--text-2); font-weight: 600; font-size: 12px; }
+td.zahl, th.zahl { text-align: right; }
+td.umbruch { white-space: normal; word-break: break-word; }
+tr.waehlbar { cursor: pointer; }
+tr.waehlbar:hover, tr.gewaehlt { background: var(--flaeche-2); }
+.marke { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.hinweis { margin: 12px 28px 0; padding: 10px 14px; border-radius: 8px; background: var(--flaeche-2); border-left: 4px solid var(--ueber); font-size: 13.5px; }
+main.ungueltig { opacity: .35; }   /* Inhalt passt nicht zur aktuellen Auswahl, siehe Meldung */
+.leer { color: var(--text-2); padding: 28px 0; }
+.grenzen { color: var(--text-2); font-size: 13.5px; max-width: 900px; }
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 28px 22px; color: var(--text-2); font-size: 12px; border-top: 1px solid var(--linie); }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastanalyse Regelblock Schweiz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/plotly.min.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Lastanalyse Regelblock Schweiz</h1>
+    <p class="sub">Endverbrauch in Viertelstunden, Swissgrid Energieübersicht. Gruppe 8, Data Engineering HS26.</p>
+  </div>
+  <div id="stand" class="stand" title="Datenstand und Abfragezeit"></div>
+</header>
+
+<nav role="tablist" aria-label="Ansichten">
+  <button role="tab" data-tab="fenster" aria-selected="true">Auffällige Zeitfenster</button>
+  <button role="tab" data-tab="verlauf" aria-selected="false">Jahresverlauf</button>
+  <button role="tab" data-tab="vergleich" aria-selected="false">Zeiträume vergleichen</button>
+  <button role="tab" data-tab="profile" aria-selected="false">Tagesprofile</button>
+  <button role="tab" data-tab="daten" aria-selected="false">Daten und Qualität</button>
+</nav>
+
+<div id="hinweis" class="hinweis" hidden></div>
+
+<main>
+<!-- Ansicht 1: Kennzahl -->
+<section id="tab-fenster">
+  <div class="filter">
+    <label>Von <input type="date" id="f-start"></label>
+    <label>Bis <input type="date" id="f-end"></label>
+    <label>Schwelle <input type="range" id="f-schwelle" min="5" max="20" step="0.5"> <output id="f-schwelle-wert"></output></label>
+  </div>
+  <p class="lesehilfe">Kennzahl: Abweichung der mittleren Tagesleistung vom Erwartungswert. Der Erwartungswert ist der Median
+  der Tage gleicher Tagesart (Werktag, Samstag, Sonn-/Feiertag) innerhalb von vier Wochen davor und danach.</p>
+  <div class="kacheln" id="f-kacheln"></div>
+  <h2>Abweichung je Tag</h2>
+  <div id="f-chart" class="chart"></div>
+  <h2>Zeitfenster, grösste Energiedifferenz zuerst</h2>
+  <div class="tabelle"><table id="f-tabelle"></table></div>
+  <div id="f-detail" hidden>
+    <h2 id="f-detail-titel"></h2>
+    <div class="filter"><label>Tag im Fenster <select id="f-detail-tag"></select></label></div>
+    <div id="f-detail-chart" class="chart"></div>
+    <p class="lesehilfe" id="f-detail-text"></p>
+  </div>
+</section>
+
+<!-- Ansicht 2: Jahresverlauf -->
+<section id="tab-verlauf" hidden>
+  <div class="filter">
+    <label>Von <input type="date" id="v-start"></label>
+    <label>Bis <input type="date" id="v-end"></label>
+    <label>Tagesart <select id="v-art"></select></label>
+  </div>
+  <div class="kacheln" id="v-kacheln"></div>
+  <h2>Mittlere Tagesleistung</h2>
+  <div id="v-chart" class="chart"></div>
+</section>
+
+<!-- Ansicht 3: Vergleich -->
+<section id="tab-vergleich" hidden>
+  <div class="filter">
+    <fieldset><legend>Zeitraum A</legend>
+      <label>Von <input type="date" id="a-start"></label><label>Bis <input type="date" id="a-end"></label></fieldset>
+    <fieldset><legend>Zeitraum B</legend>
+      <label>Von <input type="date" id="b-start"></label><label>Bis <input type="date" id="b-end"></label></fieldset>
+    <label>Tagesart <select id="c-art"></select></label>
+  </div>
+  <div class="kacheln" id="c-kacheln"></div>
+  <div class="tabelle"><table id="c-tabelle"></table></div>
+  <p class="lesehilfe">Die mittlere Leistung ist Energie geteilt durch die tatsächliche Dauer. So bleiben Zeiträume
+  unterschiedlicher Länge und Tage mit 23 oder 25 Stunden vergleichbar.</p>
+</section>
+
+<!-- Ansicht 4: Tagesprofile -->
+<section id="tab-profile" hidden>
+  <div class="filter">
+    <label>Von <input type="date" id="p-start"></label>
+    <label>Bis <input type="date" id="p-end"></label>
+  </div>
+  <h2>Mittlere Leistung je Uhrstunde und Tagesart</h2>
+  <div id="p-chart" class="chart"></div>
+  <div class="tabelle"><table id="p-tabelle"></table></div>
+</section>
+
+<!-- Ansicht 5: Daten -->
+<section id="tab-daten" hidden>
+  <h2>Datenstand und Vertrag der Serving-Schicht</h2>
+  <div class="tabelle"><table id="d-tabelle"></table></div>
+  <h2>Grenzen</h2>
+  <ul class="grenzen">
+    <li>Der Regelblock Schweiz deckt sich nicht exakt mit der Landesgrenze. Die Daten zeigen keinen einzelnen Haushalt.</li>
+    <li>Feiertage sind kantonal. Als Feiertag zählt ein Tag, wenn mindestens die Hälfte der Bevölkerung in einem Kanton
+        mit gesetzlichem Feiertag wohnt. Brückentage und Betriebsferien sind nicht erfasst.</li>
+    <li>Die Kennzahl zeigt, wann etwas abweicht, nicht warum. Wetter und Preise sind nicht im Datenbestand.</li>
+    <li>Am Anfang und Ende des Jahres ist das Vergleichsfenster einseitig. Abweichungen dort vorsichtig lesen.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <span>Quelle: Swissgrid AG, Energieübersicht Schweiz 2024. Feiertage: python-holidays. Bevölkerung: BFS.</span>
+  <span id="abfragezeit"></span>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

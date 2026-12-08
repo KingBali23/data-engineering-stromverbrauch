@@ -5,3 +5,5 @@ __pycache__/
 *.download
 *.build.sqlite
 .DS_Store
+serving_*.build
+teil2/data/*.build

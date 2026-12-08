@@ -1,0 +1,11 @@
+.git
+.venv
+**/__pycache__
+data/raw
+data/processed/measurements.csv
+notebooks
+presentation
+results
+docs
+teil2/results
+teil2/data
