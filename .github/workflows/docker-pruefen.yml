@@ -1,0 +1,55 @@
+# Prueft die Deployment-Umgebung auf einem Rechner von GitHub mit dem offiziellen Image python:3.12-slim:
+# Image bauen (dabei entstehen die Serving-Tabellen neu und die Tests von Teil 2 laufen),
+# Container starten, Healthcheck abwarten, Endpunkte abfragen, stoppen.
+# Angelegt am 8.12.2026 als Nachweis fuer Aufgabe A3. KI-Unterstuetzung: siehe KI_NUTZUNG.md.
+name: Docker-Build pruefen
+on:
+  push:
+    branches: [ci-docker-test]
+  workflow_dispatch:
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versionen
+        run: docker --version && docker compose version
+      - name: Image bauen (Serving-Tabellen und Tests laufen im Build)
+        run: docker compose build --progress=plain 2>&1 | tee build.log
+      - name: Tests im Build nachweisen
+        run: |
+          grep -E "Ran [0-9]+ tests" build.log
+          grep -E "Ran 27 tests" build.log
+          grep -E " OK$" build.log
+      - name: Container starten
+        run: docker compose up -d
+      - name: Auf den Healthcheck warten
+        run: |
+          for i in $(seq 1 40); do
+            s=$(docker inspect --format '{{.State.Health.Status}}' "$(docker compose ps -q dashboard)")
+            echo "$i: $s"
+            [ "$s" = healthy ] && break
+            sleep 3
+          done
+          [ "$s" = healthy ]
+      - name: Endpunkte pruefen
+        run: |
+          curl -fsS http://localhost:5000/health; echo
+          curl -fsS "http://localhost:5000/api/windows?start=2024-01-01&end=2024-12-31" > fenster.json
+          python3 -c "import json; d=json.load(open('fenster.json'))['data']; print(len(d), 'Zeitfenster'); assert len(d) == 11"
+          curl -fsS http://localhost:5000/ | grep -c "Lastanalyse"
+      - name: Benutzer, Schreibrecht, Python-Version
+        run: |
+          docker compose exec -T dashboard id -un
+          docker compose exec -T dashboard python --version
+          docker compose exec -T dashboard sh -c 'if touch /app/x 2>/dev/null; then echo "SCHREIBBAR"; exit 1; else echo "kein Schreibrecht auf /app"; fi'
+      - name: Stoppen und Zeit messen
+        run: |
+          start=$(date +%s%N)
+          docker compose stop
+          echo "Stoppen: $(( ($(date +%s%N) - start) / 1000000 )) ms"
+          docker compose ps -a
+      - name: Aufraeumen
+        if: always()
+        run: docker compose down
